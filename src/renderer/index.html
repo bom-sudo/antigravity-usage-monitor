@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' file: data:; style-src 'self' 'unsafe-inline'; font-src 'self' file: data:; script-src 'self'; img-src 'self' file: data:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity Cyber-Mascot Monitor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-mood="happy" data-page="mission">
+    <div id="hudShell" class="hud-shell">
+      <!-- Subtle Holographic Corner Brackets & Grid -->
+      <div class="hud-grid-overlay" aria-hidden="true"></div>
+      <div class="corner corner-tl" aria-hidden="true"></div>
+      <div class="corner corner-tr" aria-hidden="true"></div>
+      <div class="corner corner-bl" aria-hidden="true"></div>
+      <div class="corner corner-br" aria-hidden="true"></div>
+
+      <!-- ================= FULL HUD MODE ================= -->
+      <div id="fullView" class="full-view">
+        <!-- Top Draggable Titlebar -->
+        <header class="hud-header drag-region">
+          <div class="header-left">
+            <span id="statusLed" class="status-led" title="Telemetry status"></span>
+            <div class="brand-stack">
+              <span class="brand-title">ANTIGRAVITY</span>
+              <span class="brand-sub"><span class="field-icon" data-icon="line-md:compass-twotone-loop" aria-hidden="true"></span> HUNTER FIELD JOURNAL</span>
+            </div>
+            <button id="sourceBadge" class="source-pill no-drag" title="คลิกเพื่อตั้งค่าการเชื่อมต่อ">
+              รอข้อมูล
+            </button>
+          </div>
+          <div class="header-actions no-drag">
+            <button id="btnPin" class="icon-btn active" title="Always on Top (ปักหมุดทับหน้าต่างอื่น)"><span class="field-icon" data-icon="line-md:map-marker-alt-twotone" aria-hidden="true"></span>
+            </button>
+            <button id="btnMiniMode" class="icon-btn" title="ย่อเป็น Mini-Mode"><span class="field-icon" data-icon="line-md:monitor-small-twotone" aria-hidden="true"></span>
+            </button>
+            <button id="btnSettings" class="icon-btn" title="ตั้งค่า (Settings)"><span class="field-icon" data-icon="line-md:cog-loop" aria-hidden="true"></span>
+            </button>
+            <button id="btnHide" class="icon-btn" title="ซ่อนลง System Tray"><span class="field-icon" data-icon="line-md:minus" aria-hidden="true"></span>
+            </button>
+            <button id="btnClose" class="icon-btn danger" title="ปิดโปรแกรม"><span class="field-icon" data-icon="line-md:close" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Mascot Stage + Floating Speech Bubble + Telemetry KPIs -->
+        <section class="hero-stage drag-region">
+          <!-- Floating Auto-Alert Speech Bubble -->
+          <div id="speechBubble" class="speech-bubble hidden no-drag" role="status" title="คลิกเพื่อปิดข้อความ">
+            <span id="speechBubbleText"></span>
+          </div>
+
+          <div class="mascot-zone">
+            <div class="holo-ring" aria-hidden="true"></div>
+            <div class="holo-ring holo-ring-outer" aria-hidden="true"></div>
+            <button id="mascotBtn" class="mascot-btn no-drag" title="แตะเพื่อทักออร่า">
+              <img id="mascotImg" class="mascot-img" alt="ออร่า คู่หูนักล่า" draggable="false" />
+            </button>
+            <span id="moodBadge" class="mood-chip">พร้อมช่วย</span>
+          </div>
+
+          <div class="telemetry-kpis">
+            <div class="aura-identity">ออร่า <span>คู่หูนักล่า</span></div>
+            <div class="mood-status-line">
+              <span id="moodLabel" class="mood-label">ONLINE // CHILL</span>
+            </div>
+
+            <div class="kpi-card">
+              <span class="kpi-label"><span class="field-icon" data-icon="line-md:speedometer-loop" aria-hidden="true"></span> ความเร็วปัจจุบัน</span>
+              <div class="kpi-value-row">
+                <span id="tpsValue" class="kpi-value neon-cyan">—</span>
+                <span class="kpi-unit">TPS</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <span class="kpi-label"><span class="field-icon" data-icon="line-md:backup-restore" aria-hidden="true"></span> รีเซ็ตโควตาใน</span>
+              <div class="kpi-value-row">
+                <span id="countdownValue" class="kpi-value neon-purple mono-sm">--:--:--</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <nav class="journal-nav no-drag" aria-label="สมุดภาคสนาม">
+          <button type="button" data-page="mission" aria-pressed="true"><span class="field-icon" data-icon="line-md:clipboard-list-twotone" aria-hidden="true"></span> บันทึกภารกิจ</button>
+          <button type="button" data-page="chat" aria-pressed="false"><span class="field-icon" data-icon="line-md:chat-round-dots-twotone" aria-hidden="true"></span> คุยกับออร่า</button>
+          <button type="button" data-page="stats" aria-pressed="false" title="คลังสถิติภาคสนาม"><span class="field-icon" data-icon="line-md:document-report-twotone" aria-hidden="true"></span> คลังสถิติ</button>
+          <button type="button" data-page="pet" aria-pressed="false"><span class="field-icon" data-icon="line-md:compass-twotone" aria-hidden="true"></span> Hunter x Pet</button>
+        </nav>
+        <!-- Model Quota Power Bars -->
+        <section class="panel quota-panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="field-icon" data-icon="line-md:gauge-twotone" aria-hidden="true"></span> โควตาและการใช้งานจริง</span>
+            <div class="panel-meta">
+              <span id="endpointStatusText" class="endpoint-meta">รอเชื่อมต่อ</span>
+              <button id="btnRefresh" class="mini-action-btn no-drag" title="รีเฟรชข้อมูลทันที"><span class="field-icon" data-icon="line-md:rotate-270" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div id="modelBarsContainer" class="model-bars"></div>
+        </section>
+
+        <!-- Real-Time TPS Graph -->
+        <section class="panel graph-panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="field-icon" data-icon="line-md:speed-twotone" aria-hidden="true"></span> ความเร็วแบบเรียลไทม์</span>
+            <div class="graph-stats">
+              <span>AVG <strong id="tpsAvg">—</strong></span>
+              <span>PEAK <strong id="tpsPeak">—</strong></span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="tpsCanvas" width="356" height="68" aria-label="กราฟความเร็ว ชี้เมาส์เพื่อดูค่าแต่ละรอบ"></canvas>
+            <div id="tpsTip" class="chart-tip hidden" role="status"></div>
+          </div>
+        </section>
+
+        <!-- Compact Interactive AI Mascot Chat Dock -->
+        <section class="panel chat-panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="field-icon" data-icon="line-md:chat-twotone" aria-hidden="true"></span> คุยกับออร่า</span>
+            <div class="panel-meta">
+              <span id="llmBadge" class="llm-badge">LOCAL DATA</span>
+              <button id="btnSpeak" class="mini-action-btn no-drag" type="button" aria-label="อ่านคำตอบล่าสุด" aria-pressed="false" title="อ่านคำตอบล่าสุด"><span class="field-icon" data-icon="line-md:volume-medium-twotone" aria-hidden="true"></span></button>
+              <button id="btnClearChat" class="mini-action-btn no-drag" title="ล้างประวัติแชท"><span class="field-icon" data-icon="line-md:trash" aria-hidden="true"></span></button>
+            </div>
+          </div>
+
+          <div id="chatMessages" class="chat-messages no-drag" role="log" aria-label="บทสนทนากับออร่า"></div>
+
+          <div class="quick-prompts no-drag">
+            <button class="prompt-chip" data-prompt="เช็กสถานะโควตากับ TPS ตอนนี้ให้หน่อย"><span class="field-icon" data-icon="line-md:gauge-twotone" aria-hidden="true"></span> เช็กโควตา</button>
+            <button class="prompt-chip" data-prompt="อีกนานมั้ยกว่าโควตาจะรีเซ็ต?"><span class="field-icon" data-icon="line-md:backup-restore" aria-hidden="true"></span> รอบรีเซ็ต</button>
+            <button class="prompt-chip" data-prompt="เล่ามุกให้ฟังหน่อย"><span class="field-icon" data-icon="line-md:coffee-half-empty-twotone-loop" aria-hidden="true"></span> ขอมุก</button>
+            <button class="prompt-chip" data-prompt="ขอเคล็ดลับเขียนโค้ดให้ประหยัด Token หน่อย"><span class="field-icon" data-icon="line-md:lightbulb-twotone" aria-hidden="true"></span> เคล็ดลับ</button>
+          </div>
+
+          <form id="chatForm" class="chat-form no-drag">
+            <input
+              id="chatInput"
+              type="text"
+              class="chat-input"
+              placeholder="ส่งข้อความถึงออร่า..."
+              aria-label="ข้อความถึงออร่า"
+              autocomplete="off"
+              maxlength="500"
+            />
+            <button id="btnSendChat" type="submit" class="send-btn" title="ส่งข้อความ"><span class="field-icon" data-icon="line-md:telegram" aria-hidden="true"></span>
+            </button>
+          </form>
+        </section>
+
+        <!-- ================= คลังสถิติภาคสนาม (สรุปจาก Transcript บนเครื่อง) ================= -->
+        <section id="statsPanel" class="panel stats-panel no-drag" aria-label="คลังสถิติภาคสนาม">
+          <div class="panel-header">
+            <span class="panel-title"><span class="field-icon" data-icon="line-md:document-report-twotone" aria-hidden="true"></span> คลังสถิติภาคสนาม</span>
+            <div class="panel-meta">
+              <button id="btnCopyReport" class="mini-action-btn" type="button" title="คัดลอกรายงานสถานะ (Field Report)"><span class="field-icon" data-icon="line-md:clipboard-arrow-twotone" aria-hidden="true"></span></button>
+              <button id="btnStatsRefresh" class="mini-action-btn" type="button" title="อ่าน Transcript ใหม่"><span class="field-icon" data-icon="line-md:rotate-270" aria-hidden="true"></span></button>
+            </div>
+          </div>
+
+          <div id="statsRange" class="stats-range" role="group" aria-label="ช่วงเวลา">
+            <button type="button" data-range="today" aria-pressed="false">วันนี้</button>
+            <button type="button" data-range="week" aria-pressed="true">7 วัน</button>
+            <button type="button" data-range="all" aria-pressed="false">ทั้งหมด</button>
+          </div>
+          <div class="stats-tiles">
+            <div class="stat-tile"><span>Input</span><strong id="statInput">—</strong></div>
+            <div class="stat-tile"><span>Output</span><strong id="statOutput">—</strong></div>
+            <div class="stat-tile"><span>รอบ</span><strong id="statTurns">—</strong></div>
+            <div class="stat-tile"><span>แชท</span><strong id="statChats">—</strong></div>
+          </div>
+
+          <div class="stats-cache">
+            <div class="stats-cache-top">
+              <span>Cache Efficiency</span>
+              <strong id="statCachePct">—</strong>
+            </div>
+            <div class="power-track"><div id="statCacheBar" class="power-fill healthy" style="width: 0%"></div></div>
+            <span id="statCacheNote" class="stats-note"></span>
+          </div>
+
+          <h3 class="stats-heading">กิจกรรมรายวัน 7 วันย้อนหลัง</h3>
+          <div class="stats-daily-wrap">
+            <div id="statsDaily" class="stats-daily" aria-label="Token รายวันแยกตามโมเดล"></div>
+            <div id="statsTip" class="chart-tip hidden" role="status"></div>
+          </div>
+          <div id="statsLegend" class="stats-legend"></div>
+
+          <h3 class="stats-heading">ภารกิจล่าสุด</h3>
+          <ol id="statsRecent" class="stats-recent"></ol>
+
+          <details id="agyModelsBox" class="stats-models">
+            <summary>โมเดลที่บัญชีใช้ได้จริง (agy models)</summary>
+            <p id="agyModelsNote" class="stats-note"></p>
+            <ul id="agyModelsList" class="agy-models"></ul>
+          </details>
+          <p id="statsStatus" class="stats-note" role="status"></p>
+        </section>
+
+        <!-- ================= HUNTER x PET (แท็บที่ 4 ในหน้าต่างหลัก) ================= -->
+      <section id="petPanel" class="panel pet-panel no-drag" aria-label="Hunter x Pet">
+        <div class="pet-license">
+          <div class="pet-license-text">
+            <small>HUNTER LICENSE</small>
+            <strong id="petName">ออร่า</strong>
+            <span id="petStars" class="pet-stars"></span>
+          </div>
+          <span class="pet-stamp" aria-hidden="true">
+            <img class="pet-portrait" src="../../assets/mascots/happy.png" alt="" draggable="false" />
+            <span class="pet-stamp-icon field-icon" data-icon="line-md:compass-twotone-loop"></span>
+          </span>
+          <progress id="petXp" max="100" value="0"></progress>
+          <output id="petExp"></output>
+        </div>
+
+        <h3 class="pet-heading">โหมดแอป</h3>
+        <div id="petViews" class="pet-buttons"></div>
+        <h3 class="pet-heading">โหมดมาสคอต</h3>
+        <div id="petModes" class="pet-buttons"></div>
+
+        <h3 class="pet-heading">ทดสอบสายเน็น · พิธีแก้วน้ำ</h3>
+        <div class="pet-divine">
+          <canvas id="petWater" width="300" height="252" aria-hidden="true"></canvas>
+          <div class="pet-divine-side">
+            <p id="petResult" role="status"></p>
+            <button id="petDivine" type="button" class="pet-btn">ปล่อยออร่าใส่แก้ว</button>
+          </div>
+        </div>
+
+        <h3 class="pet-heading">ภารกิจฮันเตอร์</h3>
+        <p id="petQuests" class="pet-quests"></p>
+        <div class="pet-buttons two">
+          <button id="petFlare" type="button">ท่าพิเศษ 2 ดาว</button>
+          <button id="petNova" type="button">ท่าพิเศษ 3 ดาว</button>
+        </div>
+
+        <details class="pet-settings">
+          <summary>ตั้งค่ามาสคอต</summary>
+          <form id="petConfig" class="pet-form">
+            <label>มาสคอต <select id="petSkin"></select></label>
+            <label>เตือนพักสายตาทุกกี่นาที (0 = ปิด) <input id="petReminder" type="number" min="0" max="180" required /></label>
+            <label>ให้กำลังใจทุกกี่นาที (0 = ปิด) <input id="petCheer" type="number" min="0" max="240" required /></label>
+            <label class="pet-check"><input id="petTaskbar" type="checkbox" /> เดินบนแถบงาน (Taskbar) ด้านล่างจอ</label>
+            <button type="submit" class="pet-btn">บันทึกการตั้งค่า</button>
+          </form>
+          <form id="petAtlas" class="pet-form">
+            <span class="pet-sub">นำเข้าสไปรต์ PNG</span>
+            <div class="pet-grid">
+              <label>คอลัมน์<input id="petCols" type="number" min="1" max="16" value="6" required /></label>
+              <label>แถว<input id="petRows" type="number" min="1" max="16" value="13" required /></label>
+              <label>FPS<input id="petFps" type="number" min="1" max="24" value="8" required /></label>
+            </div>
+            <button type="submit" class="pet-btn">เลือกไฟล์ PNG</button>
+            <button type="button" id="petExport" class="pet-btn ghost">ส่งออกสไปรต์ตัวอย่าง 6 × 13</button>
+          </form>
+        </details>
+        <p id="petStatus" class="pet-status" role="status"></p>
+      </section>
+      </div>
+
+      <!-- ================= MINI-MODE VIEW ================= -->
+      <div id="miniView" class="mini-view drag-region">
+        <div class="mini-mascot-wrap">
+          <div class="mini-holo-ring" aria-hidden="true"></div>
+          <button id="miniMascotBtn" class="mini-mascot-btn no-drag" title="คลิกดูสถานะ / ดับเบิลคลิกขยายจอ">
+            <img id="miniMascotImg" class="mini-mascot-img" alt="Mascot Mini" draggable="false" />
+          </button>
+          <span id="miniMoodBadge" class="mini-mood-pill">พร้อมช่วย</span>
+        </div>
+
+        <div class="mini-telemetry">
+          <div class="mini-top-row">
+            <div class="mini-title-group">
+              <span id="miniStatusLed" class="status-led"></span>
+              <span id="miniModelName" class="mini-model-name">5 ชม.</span>
+              <span id="miniQuotaPct" class="mini-quota-pct">—</span>
+            </div>
+            <div class="mini-actions no-drag">
+              <button id="btnMiniRefresh" class="icon-btn xs" title="รีเฟรชข้อมูลทันที"><span class="field-icon" data-icon="line-md:rotate-270" aria-hidden="true"></span>
+              </button>
+              <button id="btnMiniPin" class="icon-btn xs active" title="Always on Top (ปักหมุด)"><span class="field-icon" data-icon="line-md:map-marker-alt-twotone" aria-hidden="true"></span>
+              </button>
+              <button id="btnExpandMode" class="icon-btn xs" title="ขยายกลับ Full HUD"><span class="field-icon" data-icon="line-md:arrows-diagonal" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="power-track mini-track">
+            <div id="miniQuotaBar" class="power-fill healthy" style="width: 0%"></div>
+          </div>
+
+          <div class="mini-bottom-row">
+            <span class="mini-stat"><span class="field-icon" data-icon="line-md:speedometer-loop" aria-hidden="true"></span> <strong id="miniTps">—</strong> <span class="mini-unit">TPS</span></span>
+            <span class="mini-divider">•</span>
+            <span class="mini-stat mini-countdown"><span class="field-icon" data-icon="line-md:backup-restore" aria-hidden="true"></span> <span id="miniCountdown" class="mono-xs">--:--:--</span></span>
+          </div>
+          <div id="miniBubbleText" class="mini-bubble-ticker">ระบบพร้อมใช้งาน</div>
+        </div>
+      </div>
+
+      <!-- ================= SETTINGS OVERLAY ================= -->
+      <div id="settingsModal" class="settings-overlay hidden no-drag" aria-modal="true" role="dialog">
+        <div class="settings-header drag-region">
+          <span class="settings-title"><span class="field-icon" data-icon="line-md:cog" aria-hidden="true"></span> ตั้งค่าสมุดภาคสนาม</span>
+          <button id="btnCloseSettings" class="icon-btn no-drag" title="ปิดหน้าตั้งค่า"><span class="field-icon" data-icon="line-md:close" aria-hidden="true"></span></button>
+        </div>
+
+        <div class="settings-tabs">
+          <button class="tab-btn active" data-tab="tabData"><span class="field-icon" data-icon="line-md:cloud-alt-tags-twotone" aria-hidden="true"></span> API &amp; Data</button>
+          <button class="tab-btn" data-tab="tabChat"><span class="field-icon" data-icon="line-md:chat-twotone" aria-hidden="true"></span> AI Chat</button>
+          <button class="tab-btn" data-tab="tabHud"><span class="field-icon" data-icon="line-md:compass-twotone" aria-hidden="true"></span> Mascot &amp; HUD</button>
+          <button class="tab-btn" data-tab="tabNotify"><span class="field-icon" data-icon="line-md:bell-alert-twotone-loop" aria-hidden="true"></span> แจ้งเตือน</button>
+        </div>
+
+        <div class="settings-body">
+          <!-- TAB 1: API & Data -->
+          <div id="tabData" class="tab-pane active">
+            <div class="form-group">
+              <label class="form-label" for="selEndpointPreset">Endpoint Preset</label>
+              <select id="selEndpointPreset" class="form-input"></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inpEndpointUrl">Local Endpoint URL</label>
+              <input id="inpEndpointUrl" type="text" class="form-input mono-xs" placeholder="http://127.0.0.1:8787/api/usage" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="selHttpMethod">Method</label>
+                <select id="selHttpMethod" class="form-input">
+                  <option value="GET">GET</option>
+                  <option value="POST">POST</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inpPollMs">Poll Interval (ms)</label>
+                <input id="inpPollMs" type="number" min="800" max="60000" step="200" class="form-input" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="inpHeaderName">Header Name (Optional)</label>
+                <input id="inpHeaderName" type="text" class="form-input mono-xs" placeholder="Authorization / X-Codeium-Csrf-Token" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inpHeaderValue">Header Value</label>
+                <input id="inpHeaderValue" type="password" class="form-input mono-xs" placeholder="Bearer ... / token" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inpRequestBody">POST JSON Body (ถ้าใช้ RPC POST)</label>
+              <input id="inpRequestBody" type="text" class="form-input mono-xs" placeholder='{"metadata":{"ideName":"antigravity"}}' />
+            </div>
+
+
+
+            <label class="toggle-row">
+              <input id="chkSelfSigned" type="checkbox" />
+              <span>อนุญาต Self-Signed HTTPS เฉพาะ 127.0.0.1 / localhost</span>
+            </label>
+
+            <div class="test-row">
+              <button id="btnTestEndpoint" type="button" class="secondary-btn"><span class="field-icon" data-icon="line-md:link" aria-hidden="true"></span> ทดสอบเชื่อมต่อ Endpoint</button>
+              <span id="testEndpointResult" class="test-result"></span>
+            </div>
+          </div>
+
+          <!-- TAB 2: AI Chat (LLM) -->
+          <div id="tabChat" class="tab-pane">
+            <div class="form-group">
+              <label class="form-label" for="selLlmPreset">ผู้ให้บริการ AI (Cloud เรือธง / Local)</label>
+              <select id="selLlmPreset" class="form-input"></select>
+              <p id="llmProviderHint" class="form-hint"></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inpChatBaseUrl">API Base URL</label>
+              <input id="inpChatBaseUrl" type="text" class="form-input mono-xs" placeholder="http://127.0.0.1:11434/v1" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inpChatApiKey">API Key</label>
+              <input id="inpChatApiKey" type="password" class="form-input mono-xs" placeholder="เว้นว่างได้สำหรับ Ollama / LM Studio" autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inpChatModel">Model</label>
+              <div class="model-row">
+                <input id="inpChatModel" type="text" class="form-input mono-xs" list="chatModelList" placeholder="qwen2.5-coder:7b" />
+                <button id="btnFetchModels" type="button" class="secondary-btn compact"><span class="field-icon" data-icon="line-md:rotate-270" aria-hidden="true"></span> ดึงรายชื่อโมเดล</button>
+                <button id="btnTestChat" type="button" class="secondary-btn compact"><span class="field-icon" data-icon="line-md:confirm-circle-twotone" aria-hidden="true"></span> ทดสอบ</button>
+              </div>
+              <datalist id="chatModelList"></datalist>
+              <p id="modelFetchResult" class="form-hint" role="status"></p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="inpChatMaxTokens">Max tokens ต่อคำตอบ</label>
+                <input id="inpChatMaxTokens" type="number" min="64" max="8192" step="32" class="form-input mono-xs" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inpChatTimeout">รอคำตอบสูงสุด (วินาที)</label>
+                <input id="inpChatTimeout" type="number" min="10" max="300" class="form-input mono-xs" />
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <input id="chkOfflineFallback" type="checkbox" />
+              <span>ตอบข้อมูลโควตาและ TPS จริงจากเครื่องเมื่อยังไม่ได้เปิดเซิร์ฟเวอร์ LLM</span>
+            </label>
+
+            <div class="form-group">
+              <label class="form-label" for="inpSystemPrompt">Mascot System Prompt (บุคลิกมาสคอต)</label>
+              <textarea id="inpSystemPrompt" rows="6" class="form-textarea"></textarea>
+            </div>
+          </div>
+
+          <!-- TAB 3: Mascot & HUD -->
+          <div id="tabHud" class="tab-pane">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="selTheme">ธีม</label>
+                <select id="selTheme" class="form-input"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="selHudSize">ขนาดหน้าต่าง Full HUD</label>
+                <select id="selHudSize" class="form-input"></select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="selUiFont">ฟอนต์เนื้อหา</label>
+                <select id="selUiFont" class="form-input"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="selDisplayFont">ฟอนต์หัวข้อ</label>
+                <select id="selDisplayFont" class="form-input"></select>
+              </div>
+            </div>
+            <p class="form-hint">ฟอนต์เนื้อหาใช้กับกล่องข้อความและกล่องแชทของมาสคอตบนเดสก์ท็อปด้วย เลือกแล้วเห็นตัวอย่างทันที กดบันทึกเพื่อใช้ถาวร</p>
+
+            <div class="form-group">
+              <label class="form-label">
+                ความโปร่งใสพื้นหลัง HUD: <strong id="opacityValLabel">96%</strong>
+              </label>
+              <input id="rngOpacity" type="range" min="60" max="100" value="96" class="form-range" />
+            </div>
+
+            <label class="toggle-row">
+              <input id="chkDimIdle" type="checkbox" />
+              <span>หรี่หน้าต่างเมื่อไม่ได้ชี้เมาส์ สว่างทันทีเมื่อชี้กลับมา</span>
+            </label>
+            <div class="form-group">
+              <label class="form-label" for="rngIdleOpacity">ความเข้มตอนหรี่: <strong id="idleOpacityLabel">50%</strong></label>
+              <input id="rngIdleOpacity" type="range" min="20" max="90" value="50" class="form-range" />
+            </div>
+            <p class="form-hint">ปุ่มลัด: Ctrl+Shift+A ซ่อน/เรียก HUD · Ctrl+Shift+M สลับ Mini-Mode · Ctrl+Shift+Space แชทกับมาสคอต · Ctrl+Shift+H เปิดแท็บ Hunter x Pet</p>
+
+            <label class="toggle-row">
+              <input id="chkAlwaysOnTop" type="checkbox" />
+              <span>Always on Top (ลอยทับหน้าต่างอื่นตลอดเวลา)</span>
+            </label>
+
+            <label class="toggle-row">
+              <input id="chkSkipTaskbar" type="checkbox" />
+              <span>ซ่อนไอคอนจาก Taskbar (แสดงเฉพาะใน System Tray)</span>
+            </label>
+
+            <label class="toggle-row">
+              <input id="chkAlertsEnabled" type="checkbox" />
+              <span>เด้ง Speech Bubble แจ้งเตือนอัตโนมัติเมื่อโควตาต่ำ/ใช้หนัก</span>
+            </label>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="inpHighTps">High TPS</label>
+                <input id="inpHighTps" type="number" min="10" max="500" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inpSleepyMin">Sleepy (นาที)</label>
+                <input id="inpSleepyMin" type="number" min="1" max="120" class="form-input" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">เปลี่ยนรูปมาสคอต PNG พื้นหลังใสเอง (4 อารมณ์)</label>
+              <div id="spritePickers" class="sprite-pickers"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: แจ้งเตือน -->
+          <div id="tabNotify" class="tab-pane">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="inpWarnPct">เกณฑ์ Warning (เหลือต่ำกว่า %)</label>
+                <input id="inpWarnPct" type="number" min="5" max="50" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inpCriticalPct">เกณฑ์วิกฤต (เหลือไม่เกิน %)</label>
+                <input id="inpCriticalPct" type="number" min="1" max="30" class="form-input" />
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <input id="chkNotifyDesktop" type="checkbox" />
+              <span>เด้งแจ้งเตือนของ Windows (มุมขวาล่าง) เมื่อโควตาต่ำกว่าเกณฑ์</span>
+            </label>
+            <label class="toggle-row">
+              <input id="chkNotifyReset" type="checkbox" />
+              <span>แจ้งเมื่อโควตารีเซ็ตกลับมา 100% พร้อมลุยต่อ</span>
+            </label>
+            <label class="toggle-row">
+              <input id="chkNotifySound" type="checkbox" />
+              <span>เสียงคลิกเบา ๆ เมื่อเข้าสู่โควตาวิกฤต</span>
+            </label>
+            <label class="toggle-row">
+              <input id="chkNotifySpeak" type="checkbox" />
+              <span>ให้ออร่าอ่านออกเสียง (TTS) เมื่อเข้าสู่โควตาวิกฤต</span>
+            </label>
+
+            <div class="test-row">
+              <button id="btnTestNotify" type="button" class="secondary-btn"><span class="field-icon" data-icon="line-md:bell-twotone" aria-hidden="true"></span> ทดสอบแจ้งเตือน</button>
+              <span id="testNotifyResult" class="test-result"></span>
+            </div>
+            <p class="form-hint">แจ้งหนึ่งครั้งต่อระดับเมื่อโควตาลดลงข้ามเกณฑ์ ไม่เด้งซ้ำทุกครั้งที่เปิดแอป</p>
+          </div>
+        </div>
+
+        <div class="settings-footer">
+          <button id="btnResetSettings" type="button" class="ghost-btn"><span class="field-icon" data-icon="line-md:backup-restore" aria-hidden="true"></span> คืนค่าเริ่มต้น</button>
+          <button id="btnSaveSettings" type="button" class="primary-btn"><span class="field-icon" data-icon="line-md:confirm-circle-twotone" aria-hidden="true"></span> บันทึกและใช้งาน</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="line-md-icons.js"></script>
+    <script src="../shared/companion-sound.js"></script>
+    <script src="app.js"></script>
+    <script src="field-tools.js"></script>
+    <script src="pet-panel.js"></script>
+  </body>
+</html>

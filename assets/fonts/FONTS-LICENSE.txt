@@ -1,0 +1,27 @@
+Bundled Hunter Field Journal Theme Fonts Attribution
+====================================================
+
+1. Cinzel (Latin Adventure Guild Display)
+   Designer: Natanael Gama
+   Source: @fontsource/cinzel
+   License: SIL Open Font License 1.1 (OFL-1.1)
+
+2. Noto Serif Thai (Thai Field Journal Editorial Headings)
+   Designer: Google / Monotype
+   Source: @fontsource/noto-serif-thai
+   License: SIL Open Font License 1.1 (OFL-1.1)
+
+3. Anuphan (Thai & Latin Modern Humanist UI & Field Notes)
+   Designer: Cadson Demak
+   Source: @fontsource/anuphan
+   License: SIL Open Font License 1.1 (OFL-1.1)
+
+4. Outfit (Telemetry Numeric Readouts)
+   Designer: Rodrigo Fuenzalida / Outfit.io
+   Source: @fontsource/outfit
+   License: SIL Open Font License 1.1 (OFL-1.1)
+
+5. IBM Plex Mono (Expedition Chronometer & Endpoint Monospace)
+   Designer: Mike Abbink / Bold Monday / IBM
+   Source: @fontsource/ibm-plex-mono
+   License: SIL Open Font License 1.1 (OFL-1.1)

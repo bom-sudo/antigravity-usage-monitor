@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="chat.css">
+  <script defer src="chat.js"></script>
+</head>
+<body>
+  <section id="card" aria-label="คุยกับมาสคอต">
+    <header>
+      <strong id="name">ออร่า</strong>
+      <span id="hint">Enter ส่ง · Esc ปิด</span>
+      <button id="clear" type="button" title="ล้างบทสนทนา">ล้าง</button>
+      <button id="close" type="button" title="ปิด (Esc)" aria-label="ปิดกล่องแชท">×</button>
+    </header>
+    <div id="log" role="log" aria-live="polite"></div>
+    <form id="form">
+      <label class="sr" for="input">ข้อความถึงมาสคอต</label>
+      <input id="input" maxlength="1000" autocomplete="off" placeholder="พิมพ์คุยกับคู่หู…">
+      <button id="send" type="submit">ส่ง</button>
+    </form>
+  </section>
+  <div id="tail" aria-hidden="true"></div>
+</body>
+</html>

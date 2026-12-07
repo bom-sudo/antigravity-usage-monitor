@@ -1,0 +1,6 @@
+Material Line Icons (line-md)
+=============================
+Collection: https://icones.js.org/collection/line-md
+Package: @iconify-json/line-md (Material Line Icons v3.0.5)
+Author: Vjacheslav Trushkin (https://github.com/cyberalien/line-md)
+License: MIT License (https://github.com/cyberalien/line-md/blob/main/license.txt)

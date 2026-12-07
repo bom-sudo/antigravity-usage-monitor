@@ -1,0 +1,48 @@
+html, body { margin: 0; background: transparent; overflow: hidden; user-select: none; }
+body { font-family: Anuphan, 'Leelawadee UI', sans-serif; padding: 2px 4px 0; box-sizing: border-box; }
+#card {
+  background: #fbf3dc;
+  color: #22382b;
+  border: 2px solid #c9a868;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px #2b4a3a inset, 0 4px 10px #0006;
+  padding: 7px 9px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+header { display: flex; align-items: center; gap: 6px; }
+#name { font: 700 13.5px Cinzel, 'Noto Serif Thai', serif; color: #2b4a3a; letter-spacing: .03em; }
+#hint { flex: 1; font-size: 10px; color: #7d7a5f; }
+header button {
+  font-family: inherit; font-size: 11px; font-weight: 600; color: #2b4a3a; background: transparent;
+  border: 1px solid #c9a86888; border-radius: 6px; padding: 1px 6px; cursor: pointer;
+}
+#close { font-size: 14px; line-height: 1; padding: 1px 6px 2px; }
+header button:hover, header button:focus-visible { background: #2b4a3a; color: #fbf3dc; outline: none; }
+#log { display: flex; flex-direction: column; gap: 5px; max-height: 230px; overflow-y: auto; scrollbar-width: thin; user-select: text; }
+#log:empty { display: none; }
+.msg { font-size: 12.5px; line-height: 1.5; padding: 5px 8px; border-radius: 9px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 88%; }
+.msg.pet { background: #e8e1c2; align-self: flex-start; border-bottom-left-radius: 3px; }
+.msg.user { background: #375b41; color: #fff2ce; align-self: flex-end; border-bottom-right-radius: 3px; }
+.msg.note { background: transparent; color: #8a5a2b; font-size: 11px; padding: 0 2px; }
+.msg.typing::after { content: '…'; display: inline-block; animation: dots 1s steps(3) infinite; width: 1.2em; overflow: hidden; vertical-align: bottom; }
+@keyframes dots { from { width: 0; } to { width: 1.2em; } }
+#form { display: flex; gap: 5px; }
+#input {
+  flex: 1; min-width: 0; font: inherit; font-size: 12.5px; color: #22382b;
+  background: #fffaf0; border: 1px solid #c9a868; border-radius: 8px; padding: 6px 8px;
+}
+#input:focus { outline: 2px solid #5fae5a; outline-offset: 0; }
+#send {
+  font: inherit; font-weight: 700; font-size: 12px; color: #fbf3dc; background: #2b4a3a;
+  border: 0; border-radius: 8px; padding: 0 12px; cursor: pointer;
+}
+#send:disabled { opacity: .5; cursor: default; }
+#send:hover:not(:disabled), #send:focus-visible { background: #3f6b52; outline: none; }
+#tail {
+  width: 14px; height: 14px; margin: -8px auto 0; background: #fbf3dc;
+  border-right: 2px solid #c9a868; border-bottom: 2px solid #c9a868; transform: rotate(45deg);
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { .msg.typing::after { animation: none; width: 1.2em; } }

@@ -1,0 +1,56 @@
+{
+  "name": "antigravity-cyber-mascot-monitor",
+  "productName": "Antigravity Cyber-Mascot Monitor",
+  "version": "1.0.0",
+  "description": "AURA-Hunter: Antigravity usage monitor HUD + Hunter x Pet desktop Nen companion for Windows (one app, one exe).",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node --test test/*.test.js",
+    "build:win": "electron-builder --win portable"
+  },
+  "keywords": [
+    "electron",
+    "desktop-widget",
+    "windows",
+    "cyberpunk",
+    "hud",
+    "antigravity",
+    "usage-monitor",
+    "mascot",
+    "ollama"
+  ],
+  "author": "Antigravity Cyber-Mascot Monitor",
+  "license": "MIT",
+  "build": {
+    "appId": "com.antigravity.cybermascot.monitor",
+    "productName": "Antigravity Cyber-Mascot Monitor",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "assets/**/*",
+      "src/pet/foreground.ps1"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "assets/icons/app-icon.ico"
+    },
+    "portable": {
+      "artifactName": "AURA-Hunter.exe"
+    },
+    "electronVersion": "45.6.1"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
