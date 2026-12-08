@@ -2,25 +2,25 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://bom-sudo.github.io/antigravity-usage-monitor/</loc>
+    <loc>https://aura-hunter.pages.dev/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://bom-sudo.github.io/antigravity-usage-monitor/assets/images/og-cover.png</image:loc>
+      <image:loc>https://aura-hunter.pages.dev/assets/images/og-cover.png</image:loc>
       <image:title>AURA-Hunter Antigravity Usage Monitor and Desktop Pet for Windows</image:title>
       <image:caption>หน้าต่างหลัก AURA-Hunter แสดงโควตา AI โมเดล Gemini และ Claude กราฟ TPS เรียลไทม์ Mini-Mode และมาสคอต Hunter x Pet</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://bom-sudo.github.io/antigravity-usage-monitor/assets/screenshots/hud-mission.png</image:loc>
+      <image:loc>https://aura-hunter.pages.dev/assets/screenshots/hud-mission.png</image:loc>
       <image:title>แท็บบันทึกภารกิจ AURA-Hunter โควตาและกราฟ TPS เรียลไทม์</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://bom-sudo.github.io/antigravity-usage-monitor/assets/screenshots/hud-stats.png</image:loc>
+      <image:loc>https://aura-hunter.pages.dev/assets/screenshots/hud-stats.png</image:loc>
       <image:title>แท็บคลังสถิติภาคสนาม 7 วันและ Cache Efficiency</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://bom-sudo.github.io/antigravity-usage-monitor/assets/screenshots/hud-pet.png</image:loc>
+      <image:loc>https://aura-hunter.pages.dev/assets/screenshots/hud-pet.png</image:loc>
       <image:title>แท็บ Hunter x Pet บัตรฮันเตอร์ โหมดแอป และมาสคอตบน Taskbar</image:title>
     </image:image>
   </url>

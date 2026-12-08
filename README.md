@@ -2,6 +2,8 @@
 
 แอปพลิเคชันเดสก์ท็อปสำหรับ Windows (สร้างด้วย Electron) ในธีม **Hunter Field Journal** ที่รวม **วิดเจ็ตติดตามการใช้งาน Antigravity** และ **Hunter x Pet: Desktop Nen Companion** ไว้ในโปรแกรมเดียวและไฟล์ `.exe` เดียว (`AURA-Hunter.exe`) เพื่อติดตามโควตาโมเดล AI จริงบนเครื่อง ความเร็ว **TPS** แบบเรียลไทม์ นาฬิกานับถอยหลังรอบรีเซ็ต สถิติย้อนหลัง 7 วัน พร้อมผู้ช่วยมาสคอต **ออร่า (AURA-01)** ที่พูดคุยผ่าน LLM และเดินเล่นบนแถบ Taskbar ได้ทันที
 
+- **เว็บไซต์และหน้าดาวน์โหลด**: https://aura-hunter.pages.dev
+- **ดาวน์โหลดเวอร์ชันล่าสุด (Portable .exe)**: https://github.com/bom-sudo/antigravity-usage-monitor/releases/latest
 - **Real Telemetry Only**: แสดงเฉพาะข้อมูลจริงจากเครื่องและ Local Endpoint เท่านั้น ปฏิเสธ Payload จำลองทุกชนิด
 - **Zero Emoji Design**: ใช้ชุดไอคอนลายเส้นจาก **Material Line Icons (`line-md`)** คู่กับฟอนต์ในตัวแอป (**Cinzel**, **Noto Serif Thai**, **Anuphan**, **Outfit**, **IBM Plex Mono**) โดยไม่ใช้อิโมจิในหน้าจอหรือเอกสาร
 
