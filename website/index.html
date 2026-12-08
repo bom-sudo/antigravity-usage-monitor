@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+
+    <title>AURA-Hunter | ดาวน์โหลด Antigravity Usage Monitor &amp; Desktop Pet สำหรับ Windows</title>
+    <meta
+      name="description"
+      content="ดาวน์โหลด AURA-Hunter (Antigravity Usage Monitor) วิดเจ็ต Windows เช็คโควตา AI โมเดล Gemini และ Claude กราฟ TPS เรียลไทม์ สถิติ 7 วัน แชท LLM 13 ค่าย และมาสคอตเดินบน Taskbar ฟรี ไฟล์ .exe เดียว"
+    />
+    <meta
+      name="keywords"
+      content="Antigravity Usage Monitor, AURA-Hunter, เช็คโควตา Antigravity, ดูโควตา AI Windows, วัดความเร็ว TPS AI, Claude Gemini Quota Widget, Desktop Pet Windows ภาษาไทย, Hunter x Pet, Ollama Chat Widget, Antigravity Cyber-Mascot Monitor"
+    />
+    <meta name="author" content="bom-sudo" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#1d3b2f" />
+
+    <link rel="canonical" href="https://bom-sudo.github.io/antigravity-usage-monitor/" />
+    <link rel="alternate" hreflang="th" href="https://bom-sudo.github.io/antigravity-usage-monitor/" />
+    <link rel="alternate" hreflang="x-default" href="https://bom-sudo.github.io/antigravity-usage-monitor/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="th_TH" />
+    <meta property="og:site_name" content="AURA-Hunter · Antigravity Usage Monitor" />
+    <meta
+      property="og:title"
+      content="AURA-Hunter | Antigravity Usage Monitor &amp; Desktop Pet สำหรับ Windows"
+    />
+    <meta
+      property="og:description"
+      content="ติดตามโควตา AI จริงบนเครื่อง (Gemini, Claude / GPT), กราฟ TPS เรียลไทม์, คลังสถิติ 7 วัน, แชทกับออร่าผ่าน 13 ค่าย AI และมาสคอต Hunter x Pet บน Taskbar ฟรี ไฟล์ .exe เดียวไม่ต้องติดตั้ง"
+    />
+    <meta property="og:url" content="https://bom-sudo.github.io/antigravity-usage-monitor/" />
+    <meta
+      property="og:image"
+      content="https://bom-sudo.github.io/antigravity-usage-monitor/assets/images/og-cover.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="หน้าจอโปรแกรม AURA-Hunter แสดงโควตา AI โมเดล Gemini และ Claude กราฟความเร็ว TPS โหมด Mini-Mode และมาสคอต Hunter x Pet"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AURA-Hunter | Antigravity Usage Monitor &amp; Desktop Pet สำหรับ Windows"
+    />
+    <meta
+      name="twitter:description"
+      content="วิดเจ็ต Windows เช็คโควตา Antigravity, กราฟ TPS เรียลไทม์, สถิติ 7 วัน, แชท LLM และมาสคอตเดินบน Taskbar โอเพนซอร์สฟรี ไฟล์ .exe เดียว"
+    />
+    <meta
+      name="twitter:image"
+      content="https://bom-sudo.github.io/antigravity-usage-monitor/assets/images/og-cover.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="ตัวอย่างหน้าจอโปรแกรม AURA-Hunter สำหรับ Windows"
+    />
+
+    <!-- Icons & Manifest -->
+    <link rel="icon" href="assets/images/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/images/icon-64.png" />
+    <link rel="apple-touch-icon" href="assets/images/aura-happy.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <!-- Preload critical fonts & hero screenshot for optimal LCP -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/anuphan-thai-400-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/anuphan-thai-600-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/noto-serif-thai-thai-700-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/cinzel-latin-700-normal.woff2"
+      crossorigin
+    />
+    <link rel="preload" as="image" href="assets/screenshots/hud-mission.png" fetchpriority="high" />
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Structured Data (JSON-LD) for Rich Search Results -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://bom-sudo.github.io/antigravity-usage-monitor/#website",
+            "url": "https://bom-sudo.github.io/antigravity-usage-monitor/",
+            "name": "AURA-Hunter · Antigravity Usage Monitor",
+            "description": "หน้าแนะนำและดาวน์โหลดโปรแกรม AURA-Hunter วิดเจ็ตติดตามโควตา Antigravity และมาสคอต Hunter x Pet สำหรับ Windows",
+            "inLanguage": "th"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://bom-sudo.github.io/antigravity-usage-monitor/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "หน้าแรก AURA-Hunter",
+                "item": "https://bom-sudo.github.io/antigravity-usage-monitor/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "วิธีดาวน์โหลดและติดตั้ง",
+                "item": "https://bom-sudo.github.io/antigravity-usage-monitor/#download"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://bom-sudo.github.io/antigravity-usage-monitor/#software",
+            "name": "AURA-Hunter (Antigravity Cyber-Mascot Monitor)",
+            "alternateName": ["Antigravity Usage Monitor", "Hunter x Pet", "AURA-Hunter"],
+            "description": "แอปพลิเคชันเดสก์ท็อปสำหรับ Windows ในธีม Hunter Field Journal สำหรับติดตามโควตาโมเดล AI จริงบนเครื่อง (Gemini, Claude / GPT), กราฟความเร็ว TPS เรียลไทม์, คลังสถิติ 7 วัน, แชท AI 13 ผู้ให้บริการ และมาสคอต Hunter x Pet เดินบนแถบ Taskbar ในไฟล์ .exe เดียวแบบ Portable",
+            "url": "https://bom-sudo.github.io/antigravity-usage-monitor/",
+            "downloadUrl": "https://github.com/bom-sudo/antigravity-usage-monitor/releases/latest",
+            "installUrl": "https://bom-sudo.github.io/antigravity-usage-monitor/#download",
+            "codeRepository": "https://github.com/bom-sudo/antigravity-usage-monitor",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "AI Usage Monitor & Desktop Companion",
+            "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+            "softwareVersion": "1.0.0",
+            "fileSize": "113MB",
+            "license": "https://opensource.org/licenses/MIT",
+            "inLanguage": "th",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "THB",
+              "availability": "https://schema.org/InStock"
+            },
+            "screenshot": [
+              "https://bom-sudo.github.io/antigravity-usage-monitor/assets/screenshots/hud-mission.png",
+              "https://bom-sudo.github.io/antigravity-usage-monitor/assets/screenshots/hud-stats.png",
+              "https://bom-sudo.github.io/antigravity-usage-monitor/assets/screenshots/hud-chat.png",
+              "https://bom-sudo.github.io/antigravity-usage-monitor/assets/screenshots/hud-pet.png",
+              "https://bom-sudo.github.io/antigravity-usage-monitor/assets/screenshots/hud-mini.png"
+            ],
+            "image": "https://bom-sudo.github.io/antigravity-usage-monitor/assets/images/og-cover.png",
+            "featureList": [
+              "อ่านโควตา AI จริงบนเครื่องจาก Antigravity CLI, Windows UIAutomation และ transcript.jsonl โดยไม่ใช้ข้อมูลจำลอง",
+              "กราฟความเร็ว Tokens Per Second (TPS) แบบเรียลไทม์พร้อมค่าเฉลี่ย AVG, PEAK และชี้เมาส์ดูรายละเอียดรายรอบ",
+              "คลังสถิติภาคสนาม 7 วัน แสดง Input, Output, Cache Efficiency และรายชื่อโมเดลจาก agy models",
+              "แชทกับมาสคอตออร่าเชื่อมต่อ AI ได้ 13 ผู้ให้บริการทั้ง Cloud และ Local (Ollama / LM Studio) พร้อม Offline Smart Fallback",
+              "Hunter x Pet มาสคอตเดินบนแถบ Taskbar 4 ตัวละคร 6 โหมด กล่องแชทลอย และพิธีแก้วน้ำทดสอบสายเน็น",
+              "รองรับ 3 ธีม (Hunter Forest, Parchment Light, Night Watch), โหมด Mini-Mode และแจ้งเตือน Windows"
+            ],
+            "softwareRequirements": "Windows 10 หรือ Windows 11 (64-bit) สำหรับไฟล์ Portable .exe และ Node.js 22.12 ขึ้นไปกรณีบิ้วจากซอร์สโค้ด"
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://bom-sudo.github.io/antigravity-usage-monitor/#howto",
+            "name": "วิธีดาวน์โหลดและใช้งาน AURA-Hunter (Antigravity Usage Monitor) บน Windows",
+            "description": "ขั้นตอนการดาวน์โหลดไฟล์ AURA-Hunter.exe แบบพกพาหรือติดตั้งจากซอร์สโค้ดเพื่อใช้งานบน Windows 10 และ Windows 11",
+            "totalTime": "PT2M",
+            "tool": [
+              {
+                "@type": "HowToTool",
+                "name": "Windows 10 หรือ Windows 11 (64-bit)"
+              }
+            ],
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "ดาวน์โหลดไฟล์ AURA-Hunter.exe",
+                "text": "เข้าไปที่หน้า GitHub Releases ล่าสุดของ antigravity-usage-monitor แล้วดาวน์โหลดไฟล์ AURA-Hunter.exe (ขนาดประมาณ 113 MB) ซึ่งเป็นไฟล์เดี่ยวแบบ Portable ไม่ต้องติดตั้ง"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "เปิดโปรแกรมและยืนยันผ่าน Windows SmartScreen",
+                "text": "ดับเบิลคลิกไฟล์ AURA-Hunter.exe หาก Windows SmartScreen แสดงการแจ้งเตือนเนื่องจากเป็นแอปโอเพนซอร์สที่ไม่ได้เซ็นรับรองเชิงพาณิชย์ ให้กด More info แล้วเลือก Run anyway"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "ซิงค์ข้อมูลโควตา Antigravity อัตโนมัติ",
+                "text": "โปรแกรมจะอ่านโควตาคงเหลือจาก agy usage --json และความเร็ว TPS จริงจาก transcript.jsonl ในเครื่องโดยอัตโนมัติผ่านโหมด antigravity://local"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "ตั้งค่าแชท AI ธีม และมาสคอตตามต้องการ",
+                "text": "คลิกปุ่มรูปเฟืองเพื่อเชื่อมผู้ให้บริการ AI (เช่น Ollama, OpenAI, Claude, Gemini), เลือกธีม Hunter Forest / Parchment Light / Night Watch และปรับโหมดมาสคอต Hunter x Pet ได้จากแท็บที่ 4 หรือ System Tray"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://bom-sudo.github.io/antigravity-usage-monitor/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "AURA-Hunter ดาวน์โหลดฟรีหรือไม่ และต้องติดตั้งลงเครื่องไหม?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ฟรี และเป็นโอเพนซอร์สภายใต้ MIT ไม่ต้องติดตั้ง ดาวน์โหลด AURA-Hunter.exe ไฟล์เดียวแล้วดับเบิลคลิกเปิดได้เลย ไม่มีตัว Installer"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "ทำไม Windows SmartScreen แจ้งเตือนตอนเปิด AURA-Hunter.exe ครั้งแรก?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "เพราะโปรแกรมไม่ได้ซื้อใบรับรอง Code Signing เชิงพาณิชย์ Windows จึงเตือนแบบนี้กับแอปที่ไม่ได้เซ็นทุกตัว กด More info แล้วคลิก Run anyway ได้ ถ้ายังไม่สบายใจ โคลนซอร์สโค้ดจาก GitHub มาอ่านแล้วบิ้ว .exe เองด้วย npm run build:win ก็ได้"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "โปรแกรมอ่านข้อมูลโควตาและความเร็ว TPS จากที่ไหน มีข้อมูลจำลองไหม?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ไม่มีข้อมูลจำลอง โควตาบัญชีมาจากคำสั่ง agy usage --json และ Windows UIAutomation ส่วนความเร็ว TPS, จำนวน Token และประวัติ 7 วันอ่านจากไฟล์ transcript.jsonl ในโฟลเดอร์ .gemini/antigravity/brain ถ้ามี Local HTTP/RPC Endpoint ก็ตั้งให้อ่านจากตรงนั้นได้"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "ถ้ายังไม่ได้ติดตั้ง Ollama หรือไม่มี API Key จะยังใช้งานได้ไหม?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ได้ การติดตามโควตา กราฟ TPS สถิติ 7 วัน และการแจ้งเตือน ไม่ต้องใช้ LLM เลย ส่วนช่องแชท ออร่าจะเข้าโหมด Offline Smart Fallback แล้วตอบเรื่องโควตา ความเร็ว TPS และเวลารีเซ็ตจากข้อมูลในเครื่องแทน"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "แชทกับออร่ารองรับผู้ให้บริการ AI ค่ายใดบ้าง?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "รองรับ 13 ผู้ให้บริการ ได้แก่ Anthropic Claude (Messages API โดยตรง), OpenAI, Google Gemini, xAI Grok, DeepSeek, Mistral AI, Groq, OpenRouter, Together AI, Perplexity รวมถึงเซิร์ฟเวอร์ในเครื่องอย่าง Ollama, LM Studio และ Endpoint แบบ OpenAI-compatible ทั่วไป"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "สามารถปิดตัวมาสคอตที่เดินบน Taskbar หรือเปิดเฉพาะมาสคอตได้ไหม?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ได้ เลือกได้ 3 โหมดจากแท็บ Hunter x Pet หรือเมนูคลิกขวาที่ไอคอน System Tray ได้แก่ Monitor + Pet (แสดงคู่กัน), Pet อย่างเดียว และ Monitor อย่างเดียว"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "สามารถเปลี่ยนรูปมาสคอตและสไปรต์ชีตเป็นตัวละครของตัวเองได้ไหม?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ได้ทั้งคู่ รูปมาสคอตในหน้าต่างหลักเปลี่ยนเป็นไฟล์ PNG พื้นหลังโปร่งใสได้ แยกตาม 4 อารมณ์ (happy, thinking, warning, sleepy) ส่วนตัวที่เดินบน Taskbar นำเข้าสไปรต์ชีต PNG ขนาด 6 คอลัมน์ x 13 แถว หรือ 3 x 2 ได้ในแท็บ Hunter x Pet คู่มือ Prompt สำหรับสร้างสไปรต์อยู่ในไฟล์ SPRITE-PROMPTS.md"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "หากต้องการบิ้วไฟล์ AURA-Hunter.exe จากซอร์สโค้ดต้องใช้อะไรบ้าง?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ต้องมี Windows 10 หรือ 11 กับ Node.js 22.12 ขึ้นไป แล้วรัน git clone, npm install และ npm run build:win ตามลำดับ จะได้ไฟล์ dist/AURA-Hunter.exe ถ้าอยากทดสอบก่อนใช้ รัน npm test และ --smoke"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-theme="forest">
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
+
+    <!-- ================= STICKY NAVIGATION ================= -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link" aria-label="AURA-Hunter หน้าแรก">
+          <img
+            src="assets/images/icon-64.png"
+            alt=""
+            width="36"
+            height="36"
+            class="brand-logo"
+            aria-hidden="true"
+          />
+          <span class="brand-text">
+            <span class="brand-name">AURA-HUNTER</span>
+            <span class="brand-tagline">HUNTER FIELD JOURNAL</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+          <a href="#features" class="nav-link">คุณสมบัติ</a>
+          <a href="#cast" class="nav-link">ออร่า</a>
+          <a href="#screenshots" class="nav-link">ตัวอย่างหน้าจอ</a>
+          <a href="#download" class="nav-link">วิธีดาวน์โหลด</a>
+          <a href="#providers" class="nav-link">AI ที่รองรับ</a>
+          <a href="#faq" class="nav-link">คำถามที่พบบ่อย</a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switcher" role="group" aria-label="สลับธีมหน้าเว็บ">
+            <button type="button" class="theme-btn" data-theme-choice="forest" aria-pressed="true">
+              Forest
+            </button>
+            <button type="button" class="theme-btn" data-theme-choice="parchment" aria-pressed="false">
+              Light
+            </button>
+            <button type="button" class="theme-btn" data-theme-choice="night" aria-pressed="false">
+              Night
+            </button>
+          </div>
+
+          <a href="#download" class="btn btn-primary btn-sm header-cta">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"
+              />
+            </svg>
+            <span>ดาวน์โหลด</span>
+          </a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="เปิดหรือปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="2"
+                d="M4 7h16M4 12h16M4 17h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer" hidden>
+        <nav class="mobile-nav" aria-label="เมนูบนมือถือ">
+          <a href="#features" class="mobile-nav-link">คุณสมบัติหลัก</a>
+          <a href="#cast" class="mobile-nav-link">รู้จักออร่า</a>
+          <a href="#screenshots" class="mobile-nav-link">ตัวอย่างหน้าจอ</a>
+          <a href="#download" class="mobile-nav-link">วิธีดาวน์โหลดและติดตั้ง</a>
+          <a href="#providers" class="mobile-nav-link">AI และ Endpoint ที่รองรับ</a>
+          <a href="#faq" class="mobile-nav-link">คำถามที่พบบ่อย</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ================= HERO SECTION ================= -->
+      <section class="hero-section" aria-labelledby="hero-heading">
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-badge">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>WINDOWS 10 / 11 PORTABLE · OPEN SOURCE MIT · REAL TELEMETRY ONLY</span>
+            </p>
+
+            <h1 id="hero-heading" class="hero-title">
+              AURA-Hunter: วิดเจ็ตเช็คโควตา
+              <span class="title-accent">Antigravity</span>
+              และมาสคอตเดสก์ท็อปสำหรับ Windows
+            </h1>
+
+            <p class="hero-lead">
+              วิดเจ็ตมุมจอที่บอกว่าโควตา <strong>Gemini</strong> และ <strong>Claude / GPT</strong>
+              เหลือเท่าไร อีกนานแค่ไหนจะรีเซ็ต และโมเดลกำลังตอบเร็วกี่ <strong>TPS</strong>
+              ตัวเลขทั้งหมดอ่านจาก log ในเครื่องคุณเอง เก็บสถิติย้อนหลัง 7 วัน
+              มี <strong>ออร่า (AURA-01)</strong> ให้คุยผ่าน LLM 13 ค่าย และ <strong>Hunter x Pet</strong>
+              เดินเล่นอยู่บน Taskbar รวมอยู่ใน <code>AURA-Hunter.exe</code> ไฟล์เดียว ไม่ต้องติดตั้ง
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="https://github.com/bom-sudo/antigravity-usage-monitor/releases/latest"
+                class="btn btn-primary btn-lg"
+                id="heroDownloadBtn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"
+                  />
+                </svg>
+                <span id="heroDownloadLabel">ดาวน์โหลด AURA-Hunter.exe (Windows)</span>
+              </a>
+
+              <a href="#download" class="btn btn-secondary btn-lg">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 9l3 3l-3 3m5 0h3M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
+                  />
+                </svg>
+                <span>วิธีโหลดและบิ้วเอง</span>
+              </a>
+
+              <a
+                href="https://github.com/bom-sudo/antigravity-usage-monitor"
+                class="btn btn-ghost btn-lg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77A5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"
+                  />
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+
+            <p class="release-meta" id="releaseMeta" aria-live="polite">
+              เวอร์ชัน v1.0.0 · ไฟล์ Portable .exe (~113 MB) · รองรับ Windows 10 / 11 (64-bit)
+            </p>
+
+            <dl class="hero-metrics" aria-label="จุดเด่นเชิงตัวเลข">
+              <div class="metric-item">
+                <dt>ข้อมูลจำลอง</dt>
+                <dd>ไม่มีเลย</dd>
+              </div>
+              <div class="metric-item">
+                <dt>ผู้ให้บริการ AI แชท</dt>
+                <dd>13 ค่าย</dd>
+              </div>
+              <div class="metric-item">
+                <dt>ธีมหน้าต่าง HUD</dt>
+                <dd>3 ธีม</dd>
+              </div>
+              <div class="metric-item">
+                <dt>โหมดมาสคอตบนจอ</dt>
+                <dd>6 โหมด</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Interactive 4-tab live app showcase -->
+          <div class="hero-showcase">
+            <div class="showcase-stage">
+              <div class="showcase-tabs" role="tablist" aria-label="สลับดูหน้าจอ 4 แท็บของโปรแกรม">
+                <button
+                  type="button"
+                  role="tab"
+                  class="stage-tab"
+                  data-preview-tab="mission"
+                  aria-selected="true"
+                  aria-controls="heroPreviewPanel"
+                >
+                  บันทึกภารกิจ
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="stage-tab"
+                  data-preview-tab="stats"
+                  aria-selected="false"
+                  aria-controls="heroPreviewPanel"
+                >
+                  คลังสถิติ
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="stage-tab"
+                  data-preview-tab="chat"
+                  aria-selected="false"
+                  aria-controls="heroPreviewPanel"
+                >
+                  คุยกับออร่า
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="stage-tab"
+                  data-preview-tab="pet"
+                  aria-selected="false"
+                  aria-controls="heroPreviewPanel"
+                >
+                  Hunter x Pet
+                </button>
+              </div>
+
+              <div class="showcase-frame" id="heroPreviewPanel" role="tabpanel">
+                <img
+                  id="heroPreviewImg"
+                  src="assets/screenshots/hud-mission.png"
+                  alt="หน้าจอโปรแกรม AURA-Hunter แท็บบันทึกภารกิจ แสดงโควตาโมเดล Gemini และ Claude พร้อมกราฟความเร็ว TPS แบบเรียลไทม์"
+                  width="400"
+                  height="690"
+                  fetchpriority="high"
+                  class="hero-main-shot"
+                />
+                <p id="heroPreviewCaption" class="showcase-caption">
+                  แท็บบันทึกภารกิจ: ดูโควตาคงเหลือรายบัญชี เวลารีเซ็ต และกราฟ TPS แบบเรียลไทม์
+                </p>
+              </div>
+
+              <div class="floating-mini-card" aria-hidden="true">
+                <img
+                  src="assets/screenshots/hud-mini.png"
+                  alt=""
+                  width="368"
+                  height="128"
+                  class="floating-mini-img"
+                />
+              </div>
+
+              <div class="floating-pet-card" aria-hidden="true">
+                <p class="speech-bubble speech-bubble-sm">ฝากตัวด้วยนะ!</p>
+                <img
+                  src="assets/screenshots/desktop-pet.png"
+                  alt=""
+                  width="144"
+                  height="144"
+                  class="floating-pet-img"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TRUST / HIGHLIGHTS STRIP ================= -->
+      <section class="highlights-strip" aria-label="แนวคิดการออกแบบโปรแกรม">
+        <div class="container strip-grid">
+          <div class="strip-item">
+            <svg class="icon strip-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 3l8 4v5c0 5-3.5 8.5-8 9c-4.5-.5-8-4-8-9V7l8-4Zm-2.5 9.5l2 2l4-4.5"
+              />
+            </svg>
+            <div>
+              <p class="strip-title">ทำงานในเครื่อง (Local First)</p>
+              <p class="strip-desc">อ่าน log และโควตาจากเครื่องคุณโดยตรง ไม่ส่งขึ้นเซิร์ฟเวอร์ภายนอก ยกเว้นตอนที่คุณเลือกแชทกับ AI บนคลาวด์</p>
+            </div>
+          </div>
+
+          <div class="strip-item">
+            <svg class="icon strip-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 17a8 8 0 1 1 16 0M12 13l4-4"
+              />
+            </svg>
+            <div>
+              <p class="strip-title">Real Telemetry Only</p>
+              <p class="strip-desc">ทุกตัวเลขบนจอมาจาก agy CLI, Windows UIAutomation หรือ transcript.jsonl ไม่มีค่าสมมติ</p>
+            </div>
+          </div>
+
+          <div class="strip-item">
+            <svg class="icon strip-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm3.5 6.5l-2.2 5.3l-5.3 2.2l2.2-5.3l5.3-2.2Z"
+              />
+            </svg>
+            <div>
+              <p class="strip-title">Monitor + Pet ในไฟล์เดียว</p>
+              <p class="strip-desc">HUD เช็คโควตากับมาสคอตบน Taskbar รันเป็นโปรแกรมเดียว มีไอคอนใน System Tray อันเดียว</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FEATURES SECTION ================= -->
+      <section class="section" id="features" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow-mono">FIELD KIT</p>
+            <h2 id="features-heading" class="section-title">
+              ในกระเป๋านักล่ามีอะไรบ้าง
+            </h2>
+            <p class="section-subtitle">
+              ทำมาสำหรับคนที่เขียนโค้ดกับ Antigravity, Claude, Gemini หรือ Local LLM ทั้งวัน แล้วอยากรู้ว่าโควตาเหลือเท่าไรโดยไม่ต้องสลับหน้าต่างไปเช็ค
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon-wrap" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 17a8 8 0 1 1 16 0M12 13l4-4M7 17h10"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature-title">อ่านโควตาและ TPS จริงแบบเรียลไทม์</h3>
+              <p class="feature-text">
+                ดึงเปอร์เซ็นต์โควตาคงเหลือรายบัญชี (<strong>Gemini</strong> และ <strong>Claude / GPT</strong> ทั้งรอบ 5 ชั่วโมงและรายสัปดาห์) จาก <code>agy usage --json</code> และ Windows UIAutomation พร้อมคำนวณความเร็ว <strong>TPS</strong>, ค่าเฉลี่ย <strong>AVG / PEAK</strong>, อัตราการเผาโควตา (Burn Rate) และเวลานับถอยหลังรอบรีเซ็ตจากไฟล์ <code>transcript.jsonl</code>
+              </p>
+              <ul class="feature-tags">
+                <li>antigravity://local</li>
+                <li>Burn Rate &amp; ETA</li>
+                <li>Hover กราฟ TPS</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-wrap" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 19V9m7 10V5m7 14v-7M3 20h18"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature-title">คลังสถิติภาคสนาม 7 วันและ Cache Efficiency</h3>
+              <p class="feature-text">
+                สรุปยอด <strong>Input / Output Tokens</strong>, จำนวนรอบ และจำนวนแชท เลือกดูได้ทั้ง <strong>วันนี้ / 7 วัน / ทั้งหมด</strong> พร้อมกราฟแท่งแยกสีตามโมเดล, ค่า <strong>Cache Efficiency</strong>, รายการภารกิจล่าสุดที่ตัดเวลาพักเกิน 10 นาทีออก, รายชื่อโมเดลที่ใช้ได้จริงจาก <code>agy models</code> และปุ่มคัดลอก Field Report
+              </p>
+              <ul class="feature-tags">
+                <li>Cache Efficiency</li>
+                <li>กราฟ 7 วันแยกโมเดล</li>
+                <li>agy models</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-wrap" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16v10H8l-4 4V6Zm4 4h8m-8 3h5"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature-title">แชทกับออร่า 13 ค่าย AI + Offline Fallback</h3>
+              <p class="feature-text">
+                ถามเรื่องโค้ดหรือถามโควตาในหน้าต่างเดียวกัน เชื่อมต่อได้ทั้ง <strong>Anthropic Claude</strong>, <strong>OpenAI</strong>, <strong>Google Gemini</strong>, <strong>DeepSeek</strong>, <strong>Grok</strong>, <strong>OpenRouter</strong>, <strong>Ollama</strong> และ <strong>LM Studio</strong> โดยแนบข้อมูล <code>[LIVE TELEMETRY]</code> ไปกับคำถามให้เอง มีปุ่มอ่านออกเสียงภาษาไทย (TTS) และถ้ายังไม่ได้ตั้งค่า LLM ออร่าก็ยังตอบเรื่องโควตาจากข้อมูลในเครื่องได้
+              </p>
+              <ul class="feature-tags">
+                <li>13 LLM Presets</li>
+                <li>Offline Fallback</li>
+                <li>เสียงไทย TTS</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-wrap" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm3.5 6.5l-2.2 5.3l-5.3 2.2l2.2-5.3l5.3-2.2Z"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature-title">Hunter x Pet: มาสคอตเดินบนแถบ Taskbar</h3>
+              <p class="feature-text">
+                ตัวละคร 4 แบบ (<strong>ออร่า</strong>, แอสเตอร์, เรน, ซูนะ) เดิน วิ่ง กระโดด และเกาะขอบหน้าต่างบนพื้นที่โปร่งใสคลิกทะลุได้ เลือกได้ 6 โหมด (สำรวจ, ตามเมาส์, พัก, นอน, โฟกัส, ออร่า) มีกล่องแชทลอยเหนือหัว, พิธีแก้วน้ำทดสอบ 6 สายเน็น, ระบบเก็บ EXP ปลดล็อกท่า Flare / Nova และนำเข้าสไปรต์ PNG 6 x 13 เองได้
+              </p>
+              <ul class="feature-tags">
+                <li>เดินบน Taskbar</li>
+                <li>พิธีแก้วน้ำ 6 สายเน็น</li>
+                <li>นำเข้าสไปรต์ PNG</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-wrap" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 17H5l2-2v-4a5 5 0 0 1 10 0v4l2 2h-4Zm-5 0a2 2 0 0 0 4 0"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature-title">มาสคอต 4 อารมณ์และแจ้งเตือน Windows</h3>
+              <p class="feature-text">
+                ออร่าเปลี่ยนท่าทางอัตโนมัติ 4 อารมณ์ (<strong>พร้อมช่วย</strong>, <strong>กำลังคิด</strong>, <strong>โควตาต่ำ</strong>, <strong>กำลังพัก</strong>) ด้วยเฟรมแอนิเมชัน PNG 32 เฟรม พร้อมแจ้งเตือนมุมขวาล่างของ Windows เมื่อโควตาลดข้ามเกณฑ์ Warning หรือวิกฤต และแจ้งเมื่อโควตารีเซ็ตครบ 100%
+              </p>
+              <ul class="feature-tags">
+                <li>32 เฟรมแอนิเมชัน</li>
+                <li>Windows Notification</li>
+                <li>เปลี่ยนรูปมาสคอตเองได้</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-wrap" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 5h16v14H4V5Zm4 4h8m-8 4h5"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature-title">3 ธีม, Mini-Mode และปรับฟอนต์ภาษาไทย</h3>
+              <p class="feature-text">
+                สลับธีม <strong>Hunter Forest</strong>, <strong>Parchment Light</strong> และ <strong>Night Watch</strong> ได้ เลือกขนาด <strong>Standard</strong>, <strong>Compact</strong> หรือย่อเป็น <strong>Mini-Mode</strong> (<code>368 x 128</code>) หน้าต่างจะหรี่ลงเองเมื่อเมาส์ออกนอกกรอบ และเปลี่ยนฟอนต์เนื้อหากับหัวข้อได้ 6 แบบ พร้อมตัวอย่างให้ดูก่อนกดใช้
+              </p>
+              <ul class="feature-tags">
+                <li>Mini-Mode 368x128</li>
+                <li>หรี่เมื่อไม่ได้ชี้เมาส์</li>
+                <li>Zero Emoji UI</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CAST: AURA MANGA PANELS ================= -->
+      <section class="section section-manga" id="cast" aria-labelledby="cast-heading">
+        <div class="manga-halftone" aria-hidden="true"></div>
+        <div class="container manga-container">
+          <div class="section-header">
+            <p class="eyebrow-mono">CHARACTER FILE · AURA-01</p>
+            <h2 id="cast-heading" class="section-title">ออร่า คู่หูประจำสมุดภาคสนาม</h2>
+            <p class="section-subtitle">
+              ออร่าเปลี่ยนท่าตามสถานะโควตาและงานที่ทำอยู่ เหลือบมองท่าทางก็รู้ว่าโควตาพอใช้ไหม
+            </p>
+          </div>
+
+          <div class="manga-grid">
+            <figure class="manga-panel panel-happy">
+              <p class="speech-bubble" aria-hidden="true">มีอะไรให้ช่วยไหม?</p>
+              <img
+                src="assets/images/aura-happy.png"
+                alt="ออร่ายิ้มตาปิดและโบกมือทักทาย"
+                width="256"
+                height="256"
+                loading="lazy"
+                decoding="async"
+                class="manga-char"
+              />
+              <figcaption>
+                <span class="panel-no">01</span>
+                <strong>พร้อมช่วย</strong>
+                <span>สถานะปกติ โควตายังเหลือ</span>
+              </figcaption>
+            </figure>
+
+            <figure class="manga-panel panel-thinking">
+              <p class="speech-bubble" aria-hidden="true">อืม... ขอคิดแป๊บ</p>
+              <img
+                src="assets/images/aura-thinking.png"
+                alt="ออร่าเอามือแตะคาง ทำหน้าครุ่นคิด"
+                width="256"
+                height="256"
+                loading="lazy"
+                decoding="async"
+                class="manga-char"
+              />
+              <figcaption>
+                <span class="panel-no">02</span>
+                <strong>กำลังคิด</strong>
+                <span>ระหว่างที่ AI กำลังทำงาน</span>
+              </figcaption>
+            </figure>
+
+            <figure class="manga-panel panel-warning">
+              <p class="speech-bubble speech-bubble-shout" aria-hidden="true">โควตาจะหมดแล้ว!</p>
+              <img
+                src="assets/images/aura-warning.png"
+                alt="ออร่าตกใจ ยื่นมือห้าม ข้างตัวมีป้ายเตือน"
+                width="256"
+                height="256"
+                loading="lazy"
+                decoding="async"
+                class="manga-char"
+              />
+              <figcaption>
+                <span class="panel-no">03</span>
+                <strong>โควตาต่ำ</strong>
+                <span>ลดต่ำกว่าเกณฑ์ Warning ที่ตั้งไว้</span>
+              </figcaption>
+            </figure>
+
+            <figure class="manga-panel panel-sleepy">
+              <p class="speech-bubble speech-bubble-soft" aria-hidden="true">Zzz...</p>
+              <img
+                src="assets/images/aura-sleepy.png"
+                alt="ออร่าง่วงนอน อยู่ในท่าพัก"
+                width="256"
+                height="256"
+                loading="lazy"
+                decoding="async"
+                class="manga-char"
+              />
+              <figcaption>
+                <span class="panel-no">04</span>
+                <strong>กำลังพัก</strong>
+                <span>ไม่มีงานเข้า ออร่าของีบ</span>
+              </figcaption>
+            </figure>
+
+            <figure class="manga-panel manga-panel-wide panel-ritual">
+              <div class="ritual-art">
+                <span class="speed-lines" aria-hidden="true"></span>
+                <img
+                  src="assets/images/divination-glass.webp"
+                  alt="แก้วน้ำคริสตัลลายทองที่ใช้ในพิธีทดสอบสายเน็น"
+                  width="349"
+                  height="420"
+                  loading="lazy"
+                  decoding="async"
+                  class="ritual-glass"
+                />
+              </div>
+              <figcaption class="ritual-copy">
+                <span class="panel-no">05</span>
+                <p class="manga-sfx" aria-hidden="true">ซู่ววว</p>
+                <strong>พิธีแก้วน้ำ</strong>
+                <span>
+                  เริ่มพิธีได้ในแท็บ Hunter x Pet แอปจะสุ่มสายเน็นให้ 1 ใน 6 สาย แล้วเล่นแอนิเมชันน้ำในแก้วพร้อมออร่ารอบตัวมาสคอตบนเดสก์ท็อป ทำภารกิจต่อเพื่อเก็บ EXP ไว้ปลดล็อกท่า Flare และ Nova
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREENSHOT GALLERY ================= -->
+      <section class="section section-alt" id="screenshots" aria-labelledby="gallery-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow-mono">SCREENSHOTS</p>
+            <h2 id="gallery-heading" class="section-title">ภาพหน้าจอจากโปรแกรมจริง</h2>
+            <p class="section-subtitle">
+              คลิกภาพเพื่อดูขนาดเต็ม หรือกรองตามหมวดด้านล่าง
+            </p>
+          </div>
+
+          <div class="gallery-filters" role="group" aria-label="กรองภาพหน้าจอโปรแกรม">
+            <button type="button" class="filter-btn" data-gallery-filter="all" aria-pressed="true">
+              ทั้งหมด
+            </button>
+            <button type="button" class="filter-btn" data-gallery-filter="hud" aria-pressed="false">
+              แท็บหลัก 4 แท็บ
+            </button>
+            <button type="button" class="filter-btn" data-gallery-filter="themes" aria-pressed="false">
+              3 ธีมในตัว
+            </button>
+            <button type="button" class="filter-btn" data-gallery-filter="modes" aria-pressed="false">
+              Mini-Mode &amp; ตั้งค่า
+            </button>
+          </div>
+
+          <div class="gallery-grid" id="galleryGrid">
+            <figure class="gallery-card" data-category="hud themes">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/screenshots/hud-mission.png"
+                data-lightbox-title="บันทึกภารกิจ (ธีม Hunter Forest)"
+                data-lightbox-desc="แสดงโควตาคงเหลือรายบัญชี Gemini และ Claude / GPT เวลานับถอยหลังรอบรีเซ็ต และกราฟ TPS แบบเรียลไทม์"
+                aria-label="ขยายดูภาพแท็บบันทึกภารกิจ ธีม Hunter Forest"
+              >
+                <img
+                  src="assets/screenshots/hud-mission.png"
+                  alt="หน้าจอโปรแกรม AURA-Hunter แท็บบันทึกภารกิจ แสดงโควตาและกราฟ TPS"
+                  width="400"
+                  height="690"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption>
+                <strong>บันทึกภารกิจ (Hunter Forest)</strong>
+                <span>โควตาคงเหลือรายบัญชีและกราฟความเร็ว TPS เรียลไทม์</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="hud">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/screenshots/hud-stats.png"
+                data-lightbox-title="คลังสถิติภาคสนาม (Field Stats)"
+                data-lightbox-desc="สรุป Input, Output, จำนวนรอบและแชท, Cache Efficiency และกราฟกิจกรรม 7 วันแยกสีตามโมเดล"
+                aria-label="ขยายดูภาพแท็บคลังสถิติภาคสนาม"
+              >
+                <img
+                  src="assets/screenshots/hud-stats.png"
+                  alt="หน้าจอโปรแกรม AURA-Hunter แท็บคลังสถิติภาคสนาม 7 วันและ Cache Efficiency"
+                  width="400"
+                  height="690"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption>
+                <strong>คลังสถิติภาคสนาม</strong>
+                <span>สรุป Token 7 วัน, Cache Efficiency และกราฟแยกตามโมเดล</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="hud">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/screenshots/hud-chat.png"
+                data-lightbox-title="คุยกับออร่า (AI Chat &amp; Local Telemetry)"
+                data-lightbox-desc="คุยเรื่องโค้ดหรือถามโควตาผ่าน 13 ค่าย AI พร้อมปุ่มคำถามด่วน ปุ่มอ่านออกเสียง และ Offline Smart Fallback"
+                aria-label="ขยายดูภาพแท็บคุยกับออร่า"
+              >
+                <img
+                  src="assets/screenshots/hud-chat.png"
+                  alt="หน้าจอโปรแกรม AURA-Hunter แท็บคุยกับออร่า ตอบสถานะโควตาและ TPS จริง"
+                  width="400"
+                  height="690"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption>
+                <strong>คุยกับออร่า (AI Chat)</strong>
+                <span>เชื่อมต่อ 13 ค่าย AI หรือเช็คสถานะโควตาจริงแบบออฟไลน์</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="hud">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/screenshots/hud-pet.png"
+                data-lightbox-title="Hunter x Pet (บัตรฮันเตอร์และโหมดมาสคอต)"
+                data-lightbox-desc="สลับโหมด Monitor + Pet, Pet อย่างเดียว หรือ Monitor อย่างเดียว และปรับพฤติกรรมมาสคอตทั้ง 6 โหมด"
+                aria-label="ขยายดูภาพแท็บ Hunter x Pet"
+              >
+                <img
+                  src="assets/screenshots/hud-pet.png"
+                  alt="หน้าจอโปรแกรม AURA-Hunter แท็บ Hunter x Pet แสดงบัตรฮันเตอร์และโหมดมาสคอต"
+                  width="400"
+                  height="690"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption>
+                <strong>Hunter x Pet</strong>
+                <span>บัตรฮันเตอร์ EXP, โหมดแอป 3 แบบ และโหมดมาสคอต 6 แบบ</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="modes">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/screenshots/hud-pet-ritual.png"
+                data-lightbox-title="พิธีแก้วน้ำทดสอบสายเน็นและภารกิจฮันเตอร์"
+                data-lightbox-desc="สุ่มสายเน็น 6 สายพร้อมแอนิเมชันแก้วน้ำและออร่ารอบตัวมาสคอตบนเดสก์ท็อป"
+                aria-label="ขยายดูภาพพิธีแก้วน้ำทดสอบสายเน็น"
+              >
+                <img
+                  src="assets/screenshots/hud-pet-ritual.png"
+                  alt="หน้าจอพิธีแก้วน้ำทดสอบสายเน็น 6 สายในแท็บ Hunter x Pet"
+                  width="400"
+                  height="690"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption>
+                <strong>พิธีแก้วน้ำทดสอบสายเน็น</strong>
+                <span>เอฟเฟกต์น้ำและออร่า 6 สาย พร้อมภารกิจสะสม EXP</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="modes">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/screenshots/hud-settings.png"
+                data-lightbox-title="หน้าต่างตั้งค่าสมุดภาคสนาม (Settings)"
+                data-lightbox-desc="ตั้งค่า Endpoint Preset, ผู้ให้บริการ AI, ธีม, ขนาดหน้าต่าง, ฟอนต์ และเกณฑ์แจ้งเตือน Windows"
+                aria-label="ขยายดูภาพหน้าต่างตั้งค่า Settings"
+              >
+                <img
+                  src="assets/screenshots/hud-settings.png"
+                  alt="หน้าต่างตั้งค่า Settings ของ AURA-Hunter"
+                  width="400"
+                  height="690"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption>
+                <strong>ตั้งค่าสมุดภาคสนาม</strong>
+                <span>ตั้งค่า API &amp; Data, AI Chat, Mascot &amp; HUD และแจ้งเตือน</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="themes">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/screenshots/theme-parchment.png"
+                data-lightbox-title="ธีม Parchment Light (สมุดกระดาษครีม)"
+                data-lightbox-desc="โทนสว่างสีครีมกระดาษอุ่นสบายตา เหมาะสำหรับใช้งานช่วงกลางวัน"
+                aria-label="ขยายดูภาพธีม Parchment Light"
+              >
+                <img
+                  src="assets/screenshots/theme-parchment.png"
+                  alt="หน้าจอโปรแกรม AURA-Hunter ธีม Parchment Light โทนสว่าง"
+                  width="400"
+                  height="690"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption>
+                <strong>ธีม Parchment Light</strong>
+                <span>โทนกระดาษครีมอบอุ่น อ่านง่ายในสภาพแสงสว่าง</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card" data-category="themes">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/screenshots/theme-night.png"
+                data-lightbox-title="ธีม Night Watch (เขียวเข้มถนอมสายตา)"
+                data-lightbox-desc="โทนมืดคอนทราสต์นุ่มนวล เหมาะสำหรับเขียนโค้ดช่วงกลางคืน"
+                aria-label="ขยายดูภาพธีม Night Watch"
+              >
+                <img
+                  src="assets/screenshots/theme-night.png"
+                  alt="หน้าจอโปรแกรม AURA-Hunter ธีม Night Watch โทนมืดถนอมสายตา"
+                  width="400"
+                  height="690"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption>
+                <strong>ธีม Night Watch</strong>
+                <span>โทนเขียวเข้มถนอมสายตาสำหรับการใช้งานตอนกลางคืน</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card gallery-card-wide" data-category="modes">
+              <button
+                type="button"
+                class="gallery-trigger gallery-trigger-compact"
+                data-lightbox-src="assets/screenshots/hud-mini.png"
+                data-lightbox-title="Mini-Mode (368 x 128 px)"
+                data-lightbox-desc="ย่อหน้าต่างให้เหลือเฉพาะมาสคอต หลอดโควตาต่ำสุด ความเร็ว TPS และเวลารีเซ็ต กด Ctrl+Shift+M เพื่อสลับ"
+                aria-label="ขยายดูภาพโหมด Mini-Mode"
+              >
+                <img
+                  src="assets/screenshots/hud-mini.png"
+                  alt="โหมด Mini-Mode ขนาดกะทัดรัดของ AURA-Hunter"
+                  width="368"
+                  height="128"
+                  loading="lazy"
+                  decoding="async"
+                  class="compact-shot"
+                />
+              </button>
+              <figcaption>
+                <strong>Mini-Mode กะทัดรัด (368 x 128)</strong>
+                <span>ปักหมุดมุมจอขณะเขียนโค้ด สลับด้วย Ctrl+Shift+M หรือดับเบิลคลิกที่มาสคอต</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DOWNLOAD & INSTALL GUIDE ================= -->
+      <section class="section" id="download" aria-labelledby="download-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow-mono">DOWNLOAD &amp; INSTALLATION GUIDE</p>
+            <h2 id="download-heading" class="section-title">
+              วิธีดาวน์โหลดและติดตั้ง AURA-Hunter บน Windows
+            </h2>
+            <p class="section-subtitle">
+              มีสองทาง โหลดไฟล์ <code>.exe</code> ไปดับเบิลคลิกเปิด หรือโคลนซอร์สโค้ดมาบิ้วเอง
+            </p>
+          </div>
+
+          <div class="download-grid">
+            <!-- Method 1: Portable EXE -->
+            <article class="download-card download-card-featured">
+              <div class="card-badge">แนะนำสำหรับผู้ใช้ทั่วไป · ไม่ต้องติดตั้ง</div>
+              <h3 class="download-card-title">วิธีที่ 1: ดาวน์โหลดไฟล์ AURA-Hunter.exe (Portable)</h3>
+              <p class="download-card-desc">
+                Antigravity Monitor กับ Hunter x Pet อยู่ในไฟล์เดียว ใช้ไอคอน System Tray อันเดียว และไม่แตะ Registry ของ Windows
+              </p>
+
+              <div class="download-cta-box">
+                <a
+                  href="https://github.com/bom-sudo/antigravity-usage-monitor/releases/latest"
+                  class="btn btn-primary btn-lg btn-full"
+                  id="cardDownloadBtn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"
+                    />
+                  </svg>
+                  <span id="cardDownloadLabel">ไปที่หน้าดาวน์โหลด AURA-Hunter.exe</span>
+                </a>
+                <p class="download-note" id="cardDownloadMeta">
+                  Windows 10 / 11 (64-bit) · ไฟล์เดี่ยวขนาด ~113 MB · ใบอนุญาต MIT
+                </p>
+              </div>
+
+              <ol class="steps-list">
+                <li>
+                  <strong>ดาวน์โหลดไฟล์ <code>AURA-Hunter.exe</code></strong> จากหน้า GitHub Releases ล่าสุด และเก็บไว้ในโฟลเดอร์ที่สะดวก เช่น <code>D:\Tools\Hunter\AURA-Hunter.exe</code>
+                </li>
+                <li>
+                  <strong>ดับเบิลคลิกเปิดใช้งาน</strong> (ครั้งแรกอาจรอสักครู่เพื่อให้ตัว Portable แตกไฟล์ลง Temp)
+                </li>
+                <li>
+                  <strong>ผ่านหน้าต่าง Windows SmartScreen:</strong> ไฟล์นี้ไม่ได้เซ็นรับรองเชิงพาณิชย์ ถ้า Windows เตือนให้กด <strong>More info</strong> แล้วคลิก <strong>Run anyway</strong>
+                </li>
+                <li>
+                  <strong>เริ่มใช้งาน:</strong> โปรแกรมเชื่อมโหมด <code>antigravity://local</code> ให้เอง ส่วนผู้ให้บริการ AI Chat และธีม ตั้งได้ที่ปุ่มรูปเฟือง
+                </li>
+              </ol>
+            </article>
+
+            <!-- Method 2: Build from Source -->
+            <article class="download-card">
+              <div class="card-badge card-badge-secondary">สำหรับนักพัฒนา · ตรวจสอบซอร์สโค้ดเองได้</div>
+              <h3 class="download-card-title">วิธีที่ 2: ติดตั้ง รัน และบิ้วไฟล์ .exe จากซอร์สโค้ด</h3>
+              <p class="download-card-desc">
+                ต้องมี <strong>Windows 10 / 11</strong> และ <strong>Node.js เวอร์ชัน 22.12 ขึ้นไป</strong> (รองรับ Electron 45) เปิด PowerShell แล้วรันคำสั่งตามขั้นตอนด้านล่าง
+              </p>
+
+              <div class="code-step">
+                <div class="code-step-head">
+                  <span>1. โคลนโปรเจกต์และติดตั้ง Dependencies</span>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    data-copy-target="cmdInstall"
+                    aria-label="คัดลอกคำสั่งติดตั้ง"
+                  >
+                    คัดลอก
+                  </button>
+                </div>
+                <pre class="code-block"><code id="cmdInstall">git clone https://github.com/bom-sudo/antigravity-usage-monitor.git
+cd antigravity-usage-monitor
+npm install</code></pre>
+              </div>
+
+              <div class="code-step">
+                <div class="code-step-head">
+                  <span>2. รันโปรแกรมและชุดทดสอบอัตโนมัติ</span>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    data-copy-target="cmdRun"
+                    aria-label="คัดลอกคำสั่งรันและทดสอบ"
+                  >
+                    คัดลอก
+                  </button>
+                </div>
+                <pre class="code-block"><code id="cmdRun">npm start
+npm test
+npx electron . --smoke</code></pre>
+              </div>
+
+              <div class="code-step">
+                <div class="code-step-head">
+                  <span>3. บิ้วไฟล์ Portable AURA-Hunter.exe ด้วยตัวเอง</span>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    data-copy-target="cmdBuild"
+                    aria-label="คัดลอกคำสั่งบิ้วไฟล์ exe"
+                  >
+                    คัดลอก
+                  </button>
+                </div>
+                <pre class="code-block"><code id="cmdBuild">npm run build:win
+.\dist\AURA-Hunter.exe --smoke</code></pre>
+              </div>
+
+              <p class="code-footnote">
+                ไฟล์ที่บิ้วเสร็จอยู่ที่ <code>dist\AURA-Hunter.exe</code> ก๊อปไปใช้บน Windows เครื่องอื่นได้เลย
+              </p>
+            </article>
+          </div>
+
+          <div class="copy-toast" id="copyStatus" role="status" aria-live="polite"></div>
+
+          <!-- Requirements & Shortcuts Grid -->
+          <div class="specs-grid">
+            <div class="spec-card">
+              <h3 class="spec-title">ความต้องการระบบ (System Requirements)</h3>
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt>ระบบปฏิบัติการ</dt>
+                  <dd>Windows 10 / Windows 11 (64-bit)</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>พื้นที่จัดเก็บ</dt>
+                  <dd>ประมาณ 120 MB สำหรับไฟล์ Portable .exe</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>แหล่งข้อมูลโควตา</dt>
+                  <dd>Antigravity CLI (<code>agy</code>), Transcript บนเครื่อง หรือ Local HTTP/RPC</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>การบิ้วจากซอร์สโค้ด</dt>
+                  <dd>Node.js v22.12+ และ npm (Electron 45.6.1)</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="spec-card">
+              <h3 class="spec-title">ปุ่มลัดคีย์บอร์ด (Global Shortcuts)</h3>
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd></dt>
+                  <dd>ซ่อนหรือเรียกหน้าต่าง HUD หลัก</dd>
+                </div>
+                <div class="spec-row">
+                  <dt><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd></dt>
+                  <dd>สลับระหว่าง Full HUD และ Mini-Mode</dd>
+                </div>
+                <div class="spec-row">
+                  <dt><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd></dt>
+                  <dd>เปิดหรือปิดกล่องแชทลอยเหนือมาสคอตบนเดสก์ท็อป</dd>
+                </div>
+                <div class="spec-row">
+                  <dt><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd></dt>
+                  <dd>เปิดหน้าต่างหลักไปยังแท็บ Hunter x Pet</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= COMPATIBILITY & PROVIDERS ================= -->
+      <section class="section section-alt" id="providers" aria-labelledby="providers-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow-mono">COMPATIBILITY</p>
+            <h2 id="providers-heading" class="section-title">
+              อ่านโควตาจากไหน และคุยกับ AI ค่ายไหนได้บ้าง
+            </h2>
+            <p class="section-subtitle">
+              เปลี่ยนได้ในหน้า Settings มีปุ่มดึงรายชื่อโมเดลและปุ่มทดสอบการเชื่อมต่อให้
+            </p>
+          </div>
+
+          <div class="compat-grid">
+            <div class="compat-card">
+              <h3 class="compat-title">แหล่งข้อมูลโควตาและ TPS ที่รองรับ</h3>
+              <ul class="compat-list">
+                <li>
+                  <strong>Antigravity Local Auto (<code>antigravity://local</code>)</strong>
+                  <span>ค่าเริ่มต้น: อ่านโควตาจาก <code>agy usage --json</code> + UIAutomation และ TPS จริงจาก <code>transcript.jsonl</code></span>
+                </li>
+                <li>
+                  <strong>Antigravity Usage Monitor Standalone</strong>
+                  <span>เชื่อมต่อ Local Endpoint <code>http://127.0.0.1:8787/api/usage</code> พร้อม Header <code>Authorization</code></span>
+                </li>
+                <li>
+                  <strong>Local Proxy Account Limits</strong>
+                  <span>อ่านข้อมูลโควตาจาก <code>http://127.0.0.1:8080/account-limits</code></span>
+                </li>
+                <li>
+                  <strong>Antigravity Local Language Server (RPC)</strong>
+                  <span>รองรับคำขอ POST <code>GetUserStatus</code> พร้อม <code>X-Codeium-Csrf-Token</code> และ Self-Signed HTTPS เฉพาะ localhost</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="compat-card">
+              <h3 class="compat-title">ผู้ให้บริการ AI สำหรับแชทกับออร่า</h3>
+              <div class="provider-group">
+                <p class="provider-group-label">Cloud Providers</p>
+                <ul class="provider-pills">
+                  <li>Anthropic Claude (Messages API)</li>
+                  <li>OpenAI</li>
+                  <li>Google Gemini</li>
+                  <li>xAI Grok</li>
+                  <li>DeepSeek</li>
+                  <li>Mistral AI</li>
+                  <li>Groq</li>
+                  <li>OpenRouter</li>
+                  <li>Together AI</li>
+                  <li>Perplexity</li>
+                </ul>
+              </div>
+              <div class="provider-group">
+                <p class="provider-group-label">Local LLM &amp; Custom Endpoints</p>
+                <ul class="provider-pills">
+                  <li>Ollama (127.0.0.1:11434)</li>
+                  <li>LM Studio (127.0.0.1:1234)</li>
+                  <li>Custom OpenAI-compatible</li>
+                  <li>Offline Local Telemetry Fallback</li>
+                </ul>
+              </div>
+              <p class="provider-note">
+                โมเดล reasoning รุ่นใหม่ที่ต้องใช้ <code>max_completion_tokens</code> แอปสลับพารามิเตอร์ให้เอง ส่วน API Key เก็บไว้ในเครื่องคุณเท่านั้น
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FAQ SECTION (MATCHES JSON-LD 1:1) ================= -->
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <div class="container container-narrow">
+          <div class="section-header">
+            <p class="eyebrow-mono">FREQUENTLY ASKED QUESTIONS</p>
+            <h2 id="faq-heading" class="section-title">คำถามที่พบบ่อยเกี่ยวกับ AURA-Hunter</h2>
+            <p class="section-subtitle">
+              ความปลอดภัย วิธีโหลด ที่มาของข้อมูล และการปรับแต่ง
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-question">
+                AURA-Hunter ดาวน์โหลดฟรีหรือไม่ และต้องติดตั้งลงเครื่องไหม?
+              </summary>
+              <p class="faq-answer">
+                ฟรี และเป็นโอเพนซอร์สภายใต้ MIT ไม่ต้องติดตั้ง ดาวน์โหลด <code>AURA-Hunter.exe</code> ไฟล์เดียวแล้วดับเบิลคลิกเปิดได้เลย ไม่มีตัว Installer
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                ทำไม Windows SmartScreen แจ้งเตือนตอนเปิด AURA-Hunter.exe ครั้งแรก?
+              </summary>
+              <p class="faq-answer">
+                เพราะโปรแกรมไม่ได้ซื้อใบรับรอง Code Signing เชิงพาณิชย์ Windows จึงเตือนแบบนี้กับแอปที่ไม่ได้เซ็นทุกตัว กด <strong>More info</strong> แล้วคลิก <strong>Run anyway</strong> ได้ ถ้ายังไม่สบายใจ โคลนซอร์สโค้ดจาก GitHub มาอ่านแล้วบิ้ว <code>.exe</code> เองด้วย <code>npm run build:win</code> ก็ได้
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                โปรแกรมอ่านข้อมูลโควตาและความเร็ว TPS จากที่ไหน มีข้อมูลจำลองไหม?
+              </summary>
+              <p class="faq-answer">
+                ไม่มีข้อมูลจำลอง โควตาบัญชีมาจากคำสั่ง <code>agy usage --json</code> และ Windows UIAutomation ส่วนความเร็ว TPS, จำนวน Token และประวัติ 7 วันอ่านจากไฟล์ <code>transcript.jsonl</code> ในโฟลเดอร์ <code>.gemini/antigravity/brain</code> ถ้ามี Local HTTP/RPC Endpoint ก็ตั้งให้อ่านจากตรงนั้นได้
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                ถ้ายังไม่ได้ติดตั้ง Ollama หรือไม่มี API Key จะยังใช้งานได้ไหม?
+              </summary>
+              <p class="faq-answer">
+                ได้ การติดตามโควตา กราฟ TPS สถิติ 7 วัน และการแจ้งเตือน ไม่ต้องใช้ LLM เลย ส่วนช่องแชท ออร่าจะเข้าโหมด <strong>Offline Smart Fallback</strong> แล้วตอบเรื่องโควตา ความเร็ว TPS และเวลารีเซ็ตจากข้อมูลในเครื่องแทน
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                แชทกับออร่ารองรับผู้ให้บริการ AI ค่ายใดบ้าง?
+              </summary>
+              <p class="faq-answer">
+                รองรับ 13 ผู้ให้บริการ ได้แก่ Anthropic Claude (Messages API โดยตรง), OpenAI, Google Gemini, xAI Grok, DeepSeek, Mistral AI, Groq, OpenRouter, Together AI, Perplexity รวมถึงเซิร์ฟเวอร์ในเครื่องอย่าง Ollama, LM Studio และ Endpoint แบบ OpenAI-compatible ทั่วไป
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                สามารถปิดตัวมาสคอตที่เดินบน Taskbar หรือเปิดเฉพาะมาสคอตได้ไหม?
+              </summary>
+              <p class="faq-answer">
+                ได้ เลือกได้ 3 โหมดจากแท็บ Hunter x Pet หรือเมนูคลิกขวาที่ไอคอน System Tray ได้แก่ <strong>Monitor + Pet</strong> (แสดงคู่กัน), <strong>Pet อย่างเดียว</strong> และ <strong>Monitor อย่างเดียว</strong>
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                สามารถเปลี่ยนรูปมาสคอตและสไปรต์ชีตเป็นตัวละครของตัวเองได้ไหม?
+              </summary>
+              <p class="faq-answer">
+                ได้ทั้งคู่ รูปมาสคอตในหน้าต่างหลักเปลี่ยนเป็นไฟล์ PNG พื้นหลังโปร่งใสได้ แยกตาม 4 อารมณ์ (<code>happy</code>, <code>thinking</code>, <code>warning</code>, <code>sleepy</code>) ส่วนตัวที่เดินบน Taskbar นำเข้าสไปรต์ชีต PNG ขนาด 6 คอลัมน์ x 13 แถว หรือ 3 x 2 ได้ในแท็บ Hunter x Pet คู่มือ Prompt สำหรับสร้างสไปรต์อยู่ในไฟล์ <code>SPRITE-PROMPTS.md</code>
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                หากต้องการบิ้วไฟล์ AURA-Hunter.exe จากซอร์สโค้ดต้องใช้อะไรบ้าง?
+              </summary>
+              <p class="faq-answer">
+                ต้องมี Windows 10 หรือ 11 กับ Node.js 22.12 ขึ้นไป แล้วรัน <code>git clone</code>, <code>npm install</code> และ <code>npm run build:win</code> ตามลำดับ จะได้ไฟล์ <code>dist/AURA-Hunter.exe</code> ถ้าอยากทดสอบก่อนใช้ รัน <code>npm test</code> และ <code>--smoke</code>
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FINAL CTA BANNER ================= -->
+      <section class="cta-banner" aria-labelledby="cta-heading">
+        <div class="container cta-inner">
+          <div class="cta-mascot-wrap">
+            <p class="speech-bubble speech-bubble-sm" aria-hidden="true">ไปออกล่ากัน!</p>
+            <img
+              src="assets/images/aura-happy.png"
+              alt="ออร่า มาสคอตประจำสมุดภาคสนาม AURA-Hunter"
+              width="120"
+              height="120"
+              loading="lazy"
+              decoding="async"
+              class="cta-mascot"
+            />
+          </div>
+          <div class="cta-copy">
+            <h2 id="cta-heading" class="cta-title">ให้ออร่าช่วยเฝ้าโควตาแทนคุณ</h2>
+            <p class="cta-desc">
+              <code>AURA-Hunter.exe</code> ฟรี ไฟล์เดียว ประมาณ 113 MB หรือเปิดดูซอร์สโค้ดบน GitHub ก่อนก็ได้
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a
+              href="https://github.com/bom-sudo/antigravity-usage-monitor/releases/latest"
+              class="btn btn-primary btn-lg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ดาวน์โหลดฟรี
+            </a>
+            <a
+              href="https://github.com/bom-sudo/antigravity-usage-monitor"
+              class="btn btn-secondary btn-lg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub Repository
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <p class="footer-title">AURA-Hunter · Antigravity Cyber-Mascot Monitor</p>
+          <p class="footer-desc">
+            วิดเจ็ตติดตามโควตา AI และมาสคอต Hunter x Pet สำหรับ Windows ภายใต้สัญญาอนุญาต MIT
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="ลิงก์ท้ายหน้า">
+          <a href="#features">คุณสมบัติ</a>
+          <a href="#cast">ออร่า</a>
+          <a href="#screenshots">ภาพหน้าจอ</a>
+          <a href="#download">วิธีดาวน์โหลด</a>
+          <a href="#faq">คำถามที่พบบ่อย</a>
+          <a
+            href="https://github.com/bom-sudo/antigravity-usage-monitor"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://github.com/bom-sudo/antigravity-usage-monitor/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            แจ้งปัญหา / เสนอแนะ
+          </a>
+        </nav>
+
+        <p class="footer-credits">
+          สร้างด้วย Electron 45 · ชุดฟอนต์ Cinzel, Noto Serif Thai, Anuphan, Outfit, IBM Plex Mono · ไอคอนสไตล์ Material Line Icons (Zero Emoji)
+        </p>
+      </div>
+    </footer>
+
+    <!-- ================= ACCESSIBLE LIGHTBOX DIALOG ================= -->
+    <dialog class="lightbox-dialog" id="lightboxDialog" aria-labelledby="lightboxTitle">
+      <div class="lightbox-surface">
+        <div class="lightbox-header">
+          <div>
+            <h3 id="lightboxTitle" class="lightbox-title">ตัวอย่างหน้าจอ</h3>
+            <p id="lightboxDesc" class="lightbox-desc"></p>
+          </div>
+          <button
+            type="button"
+            class="lightbox-close"
+            id="lightboxClose"
+            aria-label="ปิดหน้าต่างขยายภาพ"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="2"
+                d="M6 6l12 12M18 6L6 18"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="lightbox-body">
+          <img id="lightboxImg" src="assets/screenshots/hud-mission.png" alt="" class="lightbox-img" />
+        </div>
+      </div>
+    </dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bom-sudo.github.io/antigravity-usage-monitor/sitemap.xml
